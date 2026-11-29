@@ -6,7 +6,7 @@ Este proyecto consiste en un videojuego educativo de tipo *idle clicker* basado 
 
 El videojuego está desarrollado para Windows (PC).
 
-Para ejecutar la versión compilada, hay que descargar la carpeta RELEASE, descomprimir su contenido en una carpeta y abrir el archivo ejecutable (Idle Clicker Periodic Table.exe) incluido. Los archivos que acompañan al ejecutable deben mantenerse en la misma carpeta.
+Para ejecutar la versión compilada, hay que descargar el archivo RELEASE.zip, descomprimir su contenido en una carpeta y abrir el archivo ejecutable (Idle Clicker Periodic Table.exe) incluido. Los archivos que acompañan al ejecutable deben mantenerse en la misma carpeta.
 
 # Uso
 
