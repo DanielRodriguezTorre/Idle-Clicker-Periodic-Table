@@ -19,6 +19,13 @@ namespace IdleClickerPeriodicTable.Core
         /// <summary>Ingenio acumulado por el trabajo de los ingenieros.</summary>
         public BigInteger ingenuity;
 
+        /// <summary>Indica si las ganancias de esta partida se multiplican por diez.</summary>
+        [DataMember(EmitDefaultValue = false)]
+        public bool testMultiplierEnabled;
+
+        /// <summary>Las ganancias siguientes se multiplican por diez en la prueba, o por uno si está desactivada.</summary>
+        public int IncomeMultiplier => testMultiplierEnabled ? 10 : 1;
+
         /// <summary>El dinero se guarda como texto decimal para no perder ningún dígito.</summary>
         [DataMember(Name = "money", IsRequired = true)]
         string SavedMoney

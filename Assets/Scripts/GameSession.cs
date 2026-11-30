@@ -31,7 +31,7 @@ namespace IdleClickerPeriodicTable
         /// <summary>Aquí se llevan los descubrimientos, la investigación y la fabricación de automatizadores.</summary>
         public AutomationService Automation { get; private set; }
 
-        /// <summary>Aquí se llevan los descubrimientos de los elementos y el desarrollo de sus máquinas.</summary>
+        /// <summary>Aquí se llevan los descubrimientos de los elementos, sus máquinas y las mejoras de personal.</summary>
         public ProductionResearchService ProductionResearch { get; private set; }
 
         /// <summary>Indica si hay una partida en marcha.</summary>
@@ -169,6 +169,16 @@ namespace IdleClickerPeriodicTable
                 return;
 
             Economy.Click();
+            Changed?.Invoke();
+        }
+
+        /// <summary>Se cambia el multiplicador de la partida activa y se avisa a las pantallas, sin tocar lo ya ganado.</summary>
+        public void SetTestMultiplier(bool enabled)
+        {
+            if (!IsPlaying || State.testMultiplierEnabled == enabled)
+                return;
+
+            State.testMultiplierEnabled = enabled;
             Changed?.Invoke();
         }
 

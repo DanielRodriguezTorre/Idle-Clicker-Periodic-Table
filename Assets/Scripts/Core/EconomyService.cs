@@ -20,10 +20,10 @@ namespace IdleClickerPeriodicTable.Core
             this.balance = balance;
         }
 
-        /// <summary>Cada clic da lo mismo que todas las máquinas en un segundo, con un mínimo de una unidad.</summary>
-        public BigInteger ClickValue => BigInteger.Max(BigInteger.One, IncomePerSecond);
+        /// <summary>Cada clic da lo mismo que todas las máquinas en un segundo, el mínimo de una unidad también lleva el multiplicador de prueba.</summary>
+        public BigInteger ClickValue => BigInteger.Max(state.IncomeMultiplier, IncomePerSecond);
 
-        /// <summary>Lo que ganan todas las máquinas juntas en un segundo de juego.</summary>
+        /// <summary>Lo que ganan todas las máquinas juntas en un segundo de juego, incluido el multiplicador de prueba.</summary>
         public BigInteger IncomePerSecond
         {
             get
@@ -51,7 +51,7 @@ namespace IdleClickerPeriodicTable.Core
             if (rate < 0)
                 return 0;
 
-            return (BigInteger)rate * state.machineLevels[index] * state.machines[index];
+            return (BigInteger)rate * state.machineLevels[index] * state.machines[index] * state.IncomeMultiplier;
         }
 
         /// <summary>Se suma al dinero lo que vale este clic.</summary>

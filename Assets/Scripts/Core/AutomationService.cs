@@ -152,7 +152,7 @@ namespace IdleClickerPeriodicTable.Core
             return ReadCost(balance.machineCosts, index);
         }
 
-        /// <summary>Lo que produce una máquina en un segundo, contando las mejoras de su familia.</summary>
+        /// <summary>La producción base de una máquina con las mejoras de su familia, sin el multiplicador de prueba.</summary>
         /// <param name="index">Índice del modelo, de cero a tres.</param>
         /// <returns>Ingreso unitario, sin multiplicar por la cantidad fabricada, o cero si falta la tasa.</returns>
         public BigInteger MachineRate(int index)
@@ -160,7 +160,7 @@ namespace IdleClickerPeriodicTable.Core
             return MachineRate(index, state.machineLevels[index]);
         }
 
-        /// <summary>Se calcula lo que produciría una máquina a ese nivel para mostrar el resultado de la mejora.</summary>
+        /// <summary>Se calcula la producción base de una máquina a ese nivel para mostrar la mejora, sin el multiplicador de prueba.</summary>
         /// <param name="index">Familia del automatizador, de cero a tres.</param>
         /// <param name="level">Multiplicador que se aplica a su producción base.</param>
         /// <returns>Ingreso unitario por segundo, o cero si falta la producción base.</returns>

@@ -81,7 +81,7 @@ namespace IdleClickerPeriodicTable.Core
             return true;
         }
 
-        /// <summary>Solo cobran y producen las profesiones activas, si no alcanza para todas ellas, ninguna trabaja.</summary>
+        /// <summary>Solo trabajan las profesiones activas si alcanza para todas, la prueba multiplica lo producido, no el mantenimiento.</summary>
         public void Tick()
         {
             BigInteger upkeep = TotalUpkeep;
@@ -92,10 +92,10 @@ namespace IdleClickerPeriodicTable.Core
             state.money -= upkeep;
 
             if (!state.researchersPaused)
-                state.science += (BigInteger)state.researchers * state.ResearchStaffLevel;
+                state.science += (BigInteger)state.researchers * state.ResearchStaffLevel * state.IncomeMultiplier;
 
             if (!state.engineersPaused)
-                state.ingenuity += (BigInteger)state.engineers * state.EngineeringStaffLevel;
+                state.ingenuity += (BigInteger)state.engineers * state.EngineeringStaffLevel * state.IncomeMultiplier;
         }
 
         /// <summary>Se guardan las cuentas base si cambia el personal o sus ajustes, el nivel se multiplica al consultar el mantenimiento.</summary>

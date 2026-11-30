@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using BigInteger = System.Numerics.BigInteger;
 
 namespace IdleClickerPeriodicTable.Presentation
@@ -18,6 +19,9 @@ namespace IdleClickerPeriodicTable.Presentation
         public LocalizedText[] floatingTexts;
         // Estos grupos permiten desvanecer los textos sin desactivar sus objetos.
         public CanvasGroup[] floatingGroups;
+        /// <summary>La casilla de prueba que ya está preparada en la escena de Economía.</summary>
+        [SerializeField] Toggle testMultiplier;
+
         readonly Vector2[] startingPositions = new Vector2[4];
         readonly float[] remainingTimes = new float[4];
         readonly int[] shownMachineLevels = new int[4];
@@ -54,10 +58,15 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>El clic se pasa a la sesión, que sabe cuánto dinero toca sumar.</summary>
         public void Click() => session.Click();
 
+        /// <summary>Se pasa el estado de la casilla a la sesión para las ganancias siguientes.</summary>
+        public void SetTestMultiplier(bool enabled) => session?.SetTestMultiplier(enabled);
+
         /// <summary>Se muestran el valor del clic y las cuentas actuales de cada familia.</summary>
         void Refresh()
         {
             clickValue.SetArguments(session.Economy.ClickValue);
+            testMultiplier.SetIsOnWithoutNotify(session.State.testMultiplierEnabled);
+            testMultiplier.interactable = session.IsPlaying;
 
             for (int index = 0; index < 4; index++)
             {
