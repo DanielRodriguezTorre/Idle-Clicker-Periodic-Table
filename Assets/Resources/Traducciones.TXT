@@ -10,7 +10,7 @@ periodic_table.fact.s	<b>{0} ({1}) · Z = {2}</b>{4}Masa atómica: 32,06 u · S�
 periodic_table.plan	<b>Plano de {0}</b>{1}{2}{1}{1}Pulsa la casilla para cerrar.{1}Proceso simplificado por motivos jugables.	<b>{0} blueprint</b>{1}{2}{1}{1}Click the cell to close.{1}Process simplified for gameplay.	<b>Bauplan für {0}</b>{1}{2}{1}{1}Zum Schließen auf das Feld klicken.{1}Der Prozess wurde für das Spiel vereinfacht.	<b>Plan for {0}</b>{1}{2}{1}{1}Klik på feltet for at lukke.{1}Processen er forenklet af hensyn til spillet.	<b>Plan de production de {0}</b>{1}{2}{1}{1}Cliquez sur la case pour fermer.{1}Procédé simplifié pour le jeu.	<b>Piano di produzione di {0}</b>{1}{2}{1}{1}Fai clic sulla casella per chiudere.{1}Procedimento semplificato per il gioco.
 production.research_element	Desbloquea la investigación del plano de {0}.	Unlocks research for the {0} blueprint.	Schaltet die Forschung für den Bauplan {0} frei.	Låser op for forskning i planen for {0}.	Débloque la recherche du plan de {0}.	Sblocca la ricerca del piano per {0}.
 production.research_model	Permite fabricar este modelo para {0}.	Allows this model to be built for {0}.	Ermöglicht die Fertigung dieses Modells für {0}.	Gør det muligt at fremstille denne model til {0}.	Permet de fabriquer ce modèle pour {0}.	Consente di fabbricare questo modello per {0}.
-production.model_level	Plano de {0} · Nivel {1}	{0} blueprint · Level {1}	Bauplan {0} · Stufe {1}	Plan for {0} · Niveau {1}	Plan de {0} · Niveau {1}	Piano per {0} · Livello {1}
+production.model_plan	Plano de {0}	{0} blueprint	Bauplan {0}	Plan for {0}	Plan de {0}	Piano per {0}
 production.H1	Bomba de captación con rejilla	Screened intake pump	Ansaugpumpe mit Rechen	Indtagspumpe med rist	Pompe de captage à grille	Pompa di captazione con griglia
 production.H2	Planta de ósmosis y desionización	Osmosis and deionization plant	Osmose- und Entionisierungsanlage	Osmose- og afioniseringsanlæg	Unité d’osmose et de déionisation	Impianto di osmosi e deionizzazione
 production.H3	Electrolizador PEM	PEM electrolyzer	PEM-Elektrolyseur	PEM-elektrolysør	Électrolyseur PEM	Elettrolizzatore PEM
@@ -75,12 +75,144 @@ economy.test_multiplier	Todo lo obtenido se multiplicará por 10 (TEST)	All gain
 economy.machine_count	Cantidad: {0:N0}	Count: {0:N0}	Anzahl: {0:N0}	Antal: {0:N0}	Quantité : {0:N0}	Quantità: {0:N0}
 economy.machine_rate	Dinero por segundo: {0:N0}	Money per second: {0:N0}	Geld pro Sekunde: {0:N0}	Penge pr. sekund: {0:N0}	Argent par seconde : {0:N0}	Denaro al secondo: {0:N0}
 economy.gain	+{0:N0}	+{0:N0}	+{0:N0}	+{0:N0}	+{0:N0}	+{0:N0}
+blueprint.controls	Izquierdo para mover, conectar o desplazar el plano desde una casilla vacía · Rueda para zoom · Derecho para acciones · Esc para cancelar	Left to move, connect or pan from an empty cell · Wheel to zoom · Right for actions · Esc to cancel	Links zum Bewegen, Verbinden oder Verschieben aus einem leeren Feld · Rad zum Zoomen · Rechts für Aktionen · Esc zum Abbrechen	Venstre for at flytte, forbinde eller trække planen fra et tomt felt · Hjul for zoom · Højre for handlinger · Esc for at annullere	Clic gauche pour déplacer, relier ou glisser le plan depuis une case vide · Molette pour zoomer · Clic droit pour les actions · Échap pour annuler	Sinistro per spostare, collegare o trascinare il piano da una casella vuota · Rotella per lo zoom · Destro per le azioni · Esc per annullare
+blueprint.zoom	{0:0.#} %	{0:0.#}%	{0:0.#} %	{0:0.#} %	{0:0.#} %	{0:0.#}%
+blueprint.purge	Purgar contenido	Purge contents	Inhalt leeren	Tøm indhold	Purger le contenu	Svuota contenuto
+blueprint.remove	Retirar módulo	Remove module	Modul entfernen	Fjern modul	Retirer le module	Rimuovi modulo
+blueprint.disconnect	Desconectar líneas	Disconnect lines	Leitungen trennen	Afbryd forbindelser	Débrancher les lignes	Scollega linee
+blueprint.no_stock	Fabrica más unidades en Ingeniería.	Build more units in Engineering.	Baue mehr Einheiten in der Technik.	Byg flere enheder i Ingeniørarbejde.	Fabriquez d’autres unités en Ingénierie.	Fabbrica altre unità in Ingegneria.
+blueprint.occupied	Elige una casilla libre dentro del plano.	Choose an empty cell inside the blueprint.	Wähle ein freies Feld im Plan.	Vælg et ledigt felt i planen.	Choisissez une case libre dans le plan.	Scegli una casella libera nel piano.
+blueprint.incompatible	La salida y la entrada deben usar el mismo material.	The output and input must use the same material.	Ausgang und Eingang müssen zum selben Material passen.	Udgang og indgang skal bruge samme materiale.	La sortie et l’entrée doivent utiliser le même matériau.	Uscita e ingresso devono usare lo stesso materiale.
+blueprint.duplicate	Estos puertos ya están conectados.	These ports are already connected.	Diese Anschlüsse sind bereits verbunden.	Disse porte er allerede forbundet.	Ces ports sont déjà reliés.	Queste porte sono già collegate.
+blueprint.invalid_link	Elige una entrada de otro módulo.	Choose an input on a different module.	Wähle einen Eingang an einem anderen Modul.	Vælg en indgang på et andet modul.	Choisissez une entrée sur un autre module.	Scegli un ingresso di un altro modulo.
+blueprint.stock	{0} · {1:N0} libres	{0} · {1:N0} available	{0} · {1:N0} frei	{0} · {1:N0} ledige	{0} · {1:N0} libres	{0} · {1:N0} disponibili
+blueprint.no_element	Investiga un elemento para abrir su plano. Después fabrica sus máquinas en Ingeniería.	Research an element to open its blueprint. Then build its machines in Engineering.	Erforsche ein Element für seinen Bauplan. Baue dann seine Maschinen in der Technik.	Forsk i et grundstof for at åbne dets plan. Byg derefter maskinerne i Ingeniørarbejde.	Étudiez un élément pour ouvrir son plan. Fabriquez ensuite ses machines en Ingénierie.	Ricerca un elemento per aprire il piano. Fabbrica poi le macchine in Ingegneria.
+blueprint.guide	<b>{0} · Pasos de producción</b>{2}Almacenado: {1:N0} unidades · Objetivo: 100	<b>{0} · Production steps</b>{2}Stored: {1:N0} units · Goal: 100	<b>{0} · Produktionsschritte</b>{2}Gelagert: {1:N0} Einheiten · Ziel: 100	<b>{0} · Produktionstrin</b>{2}Lagret: {1:N0} enheder · Mål: 100	<b>{0} · Étapes de production</b>{2}Stock : {1:N0} unités · Objectif : 100	<b>{0} · Fasi di produzione</b>{2}Scorta: {1:N0} unità · Obiettivo: 100
+blueprint.step	{0}. {1} ({2})	{0}. {1} ({2})	{0}. {1} ({2})	{0}. {1} ({2})	{0}. {1} ({2})	{0}. {1} ({2})
+blueprint.guide_source	Fabrica las máquinas en Ingeniería y monta la cadena desde la fuente central.	Build your machines in Engineering and start the chain at the central source.	Baue die Maschinen in der Technik und beginne an der Quelle in der Mitte.	Byg maskinerne i Ingeniørarbejde, og start kæden ved kilden i midten.	Fabriquez vos machines en Ingénierie et partez de la source centrale.	Fabbrica le macchine in Ingegneria e inizia dalla fonte centrale.
+blueprint.guide_treatment	<b>Tratamiento</b>{0}Conecta todas las entradas de cada tratamiento y lleva sus salidas a los contenedores C1–C8.	<b>Treatment</b>{0}Connect every input of each treatment unit and route its outputs to containers C1–C8.	<b>Aufbereitung</b>{0}Verbinde alle Eingänge jeder Aufbereitung und leite ihre Ausgänge zu den Behältern C1–C8.	<b>Behandling</b>{0}Forbind alle indgange på hver behandlingsenhed, og før udgangene til beholderne C1–C8.	<b>Traitement</b>{0}Reliez toutes les entrées de chaque unité de traitement et ses sorties aux conteneurs C1–C8.	<b>Trattamento</b>{0}Collega tutti gli ingressi di ogni unità di trattamento e porta le uscite ai contenitori C1–C8.
+blueprint.module_name	{0} · {1}	{0} · {1}	{0} · {1}	{0} · {1}	{0} · {1}	{0} · {1}
+blueprint.goal	<b>Objetivo completado: 100 unidades de cada elemento.</b>	<b>Goal complete: 100 units of every element.</b>	<b>Ziel erreicht: 100 Einheiten jedes Elements.</b>	<b>Mål nået: 100 enheder af hvert grundstof.</b>	<b>Objectif atteint : 100 unités de chaque élément.</b>	<b>Obiettivo raggiunto: 100 unità di ogni elemento.</b>
+blueprint.tooltip_name	<b>{0}</b>	<b>{0}</b>	<b>{0}</b>	<b>{0}</b>	<b>{0}</b>	<b>{0}</b>
+blueprint.rate	{0}/{1} ciclos/s	{0}/{1} cycles/s	{0}/{1} Zyklen/s	{0}/{1} cyklusser/s	{0}/{1} cycles/s	{0}/{1} cicli/s
+blueprint.input	Entrada: {0} · {1}/{2}	Input: {0} · {1}/{2}	Eingang: {0} · {1}/{2}	Indgang: {0} · {1}/{2}	Entrée : {0} · {1}/{2}	Ingresso: {0} · {1}/{2}
+blueprint.output	Salida: {0} · {1}/{2}	Output: {0} · {1}/{2}	Ausgang: {0} · {1}/{2}	Udgang: {0} · {1}/{2}	Sortie : {0} · {1}/{2}	Uscita: {0} · {1}/{2}
+blueprint.waste	Residuo: {0} · {1}/{2}	Waste: {0} · {1}/{2}	Reststoff: {0} · {1}/{2}	Affald: {0} · {1}/{2}	Résidu : {0} · {1}/{2}	Residuo: {0} · {1}/{2}
+blueprint.stored	Contenido del depósito: {0:N0}	Tank contents: {0:N0}	Behälterinhalt: {0:N0}	Tankindhold: {0:N0}	Contenu du réservoir : {0:N0}	Contenuto del serbatoio: {0:N0}
+blueprint.unlimited	{0} · Capacidad ilimitada	{0} · Unlimited capacity	{0} · Unbegrenzte Kapazität	{0} · Ubegrænset kapacitet	{0} · Capacité illimitée	{0} · Capacità illimitata
+blueprint.module_actions	Arrastra para mover · Clic derecho para otras acciones	Drag to move · Right-click for actions	Ziehen zum Verschieben · Rechtsklick für Aktionen	Træk for at flytte · Højreklik for handlinger	Glissez pour déplacer · Clic droit pour les actions	Trascina per spostare · Clic destro per le azioni
+blueprint.kind.Source	Fuente fija · suministra materia prima	Fixed source · supplies raw material	Feste Quelle · liefert Rohstoff	Fast kilde · leverer råmateriale	Source fixe · fournit la matière première	Fonte fissa · fornisce materia prima
+blueprint.kind.Machine	Máquina de producción · transforma la entrada	Production machine · transforms the input	Produktionsmaschine · verarbeitet den Eingang	Produktionsmaskine · omdanner input	Machine de production · transforme l’entrée	Macchina di produzione · trasforma l’ingresso
+blueprint.kind.Treatment	Tratamiento · acondiciona residuos	Treatment · processes waste	Aufbereitung · verarbeitet Reststoffe	Behandling · bearbejder affald	Traitement · conditionne les résidus	Trattamento · tratta i residui
+blueprint.kind.Storage	Depósito · almacena el producto final	Storage · holds the final product	Lager · speichert das Endprodukt	Lager · opbevarer slutproduktet	Réservoir · stocke le produit final	Deposito · conserva il prodotto finale
+blueprint.kind.Destination	Contenedor terminal · recibe material tratado	Terminal container · accepts treated material	Endbehälter · nimmt aufbereitetes Material an	Slutbeholder · modtager behandlet materiale	Conteneur terminal · reçoit la matière traitée	Contenitore terminale · riceve materiale trattato
+blueprint.activity.Idle	Sin conexiones	Unconnected	Keine Verbindungen	Ikke forbundet	Aucune connexion	Senza connessioni
+blueprint.activity.Running	En producción	Producing	In Betrieb	I produktion	En production	In produzione
+blueprint.activity.MissingInput	Falta material en una entrada	An input is missing material	An einem Eingang fehlt Material	Der mangler materiale ved en indgang	Une entrée manque de matière	Manca materiale in un ingresso
+blueprint.activity.Full	Depósito o buffer de salida lleno	Tank or output buffer full	Behälter oder Ausgangspuffer voll	Tank eller udgangsbuffer er fuld	Réservoir ou tampon de sortie plein	Serbatoio o buffer di uscita pieno
+blueprint.center	Centrar vista	Center view	Ansicht zentrieren	Centrer visning	Centrer la vue	Centra vista
+blueprint.container_placed	Este contenedor ya está colocado.	This container is already placed.	Dieser Behälter ist bereits platziert.	Denne beholder er allerede placeret.	Ce conteneur est déjà placé.	Questo contenitore è già posizionato.
+blueprint.container.sorted_solids	Contenedor de sólidos clasificados	Sorted solids container	Behälter für sortierte Feststoffe	Beholder til sorterede faststoffer	Conteneur de solides triés	Contenitore per solidi selezionati
+blueprint.container.screening_reject	Contenedor de rechazo de cribado	Screening reject container	Behälter für Siebreste	Beholder til sigterester	Conteneur de refus de criblage	Contenitore per scarti di vagliatura
+blueprint.container.treated_liquid	Contenedor de efluente acondicionado	Conditioned effluent container	Behälter für aufbereitetes Abwasser	Beholder til behandlet spildevand	Conteneur d’effluent conditionné	Contenitore per effluente trattato
+blueprint.container.liquid_reject	Contenedor de rechazo líquido	Liquid-treatment reject container	Behälter für Rückstände der Flüssigaufbereitung	Beholder til rest fra væskebehandling	Conteneur de résidus du traitement liquide	Contenitore per scarti del trattamento liquido
+blueprint.container.treated_o	Contenedor de oxígeno acondicionado	Conditioned oxygen container	Behälter für aufbereiteten Sauerstoff	Beholder til behandlet ilt	Conteneur d’oxygène conditionné	Contenitore per ossigeno trattato
+blueprint.container.treated_condensate	Contenedor de condensado tratado	Treated condensate container	Behälter für aufbereitetes Kondensat	Beholder til behandlet kondensat	Conteneur de condensat traité	Contenitore per condensato trattato
+blueprint.container.treated_h	Contenedor de hidrógeno acondicionado	Conditioned hydrogen container	Behälter für aufbereiteten Wasserstoff	Beholder til behandlet brint	Conteneur d’hydrogène conditionné	Contenitore per idrogeno trattato
+blueprint.container.h_reject	Contenedor de rechazo de hidrógeno	Hydrogen treatment reject container	Behälter für Rückstände der Wasserstoffaufbereitung	Beholder til rest fra brintbehandling	Conteneur de résidus du traitement de l’hydrogène	Contenitore per scarti del trattamento dell’idrogeno
+blueprint.container.o_reject	Contenedor de rechazo de oxígeno	Oxygen treatment reject container	Behälter für Rückstände der Sauerstoffaufbereitung	Beholder til rest fra iltbehandling	Conteneur de résidus du traitement de l’oxygène	Contenitore per scarti del trattamento dell’ossigeno
+blueprint.container.removed_heat	Contenedor de calor evacuado	Removed heat container	Behälter für abgeführte Wärme	Beholder til bortledt varme	Conteneur de chaleur évacuée	Contenitore per calore evacuato
+blueprint.container.cooling_reject	Contenedor de rechazo de refrigeración	Cooling reject container	Behälter für Kühlreste	Beholder til kølerester	Conteneur de résidus du refroidissement	Contenitore per scarti di raffreddamento
+blueprint.container.treated_gas	Contenedor de gases acondicionados	Conditioned gas container	Behälter für aufbereitete Gase	Beholder til behandlede gasser	Conteneur de gaz conditionnés	Contenitore per gas trattati
+blueprint.container.gas_reject	Contenedor de rechazo de gases	Gas-treatment reject container	Behälter für Rückstände der Gasaufbereitung	Beholder til rest fra gasbehandling	Conteneur de résidus du traitement des gaz	Contenitore per scarti del trattamento dei gas
+blueprint.container.drained_solids	Contenedor de sólidos desaguados	Dewatered solids container	Behälter für entwässerte Feststoffe	Beholder til afvandede faststoffer	Conteneur de solides déshydratés	Contenitore per solidi disidratati
+blueprint.container.filtrate	Contenedor de filtrado residual	Residual filtrate container	Behälter für Restfiltrat	Beholder til restfiltrat	Conteneur de filtrat résiduel	Contenitore per filtrato residuo
+blueprint.source.water	Depósito de agua	Water tank	Wassertank	Vandtank	Réservoir d’eau	Serbatoio d’acqua
+blueprint.source.air	Toma de aire	Air supply	Luftzufuhr	Luftforsyning	Source d’air	Presa d’aria
+blueprint.source.rock	Yacimiento	Ore deposit	Lagerstätte	Forekomst	Gisement	Giacimento
+blueprint.source.short.water	H₂O	H₂O	H₂O	H₂O	H₂O	H₂O
+blueprint.source.short.air	Aire	Air	Luft	Luft	Air	Aria
+blueprint.source.short.rock	Roca	Rock	Gestein	Bjergart	Roche	Roccia
+blueprint.storage.short	Dep.	Tank	Tank	Tank	Rés.	Dep.
+blueprint.material.water	Agua superficial bruta	Raw surface water	Rohes Oberflächenwasser	Ubehandlet overfladevand	Eau de surface brute	Acqua superficiale grezza
+blueprint.material.screened_water	Agua tamizada	Screened water	Gesiebtes Wasser	Siet vand	Eau tamisée	Acqua grigliata
+blueprint.material.screenings	Sólidos de rejilla	Screenings	Rechengut	Ristestoffer	Refus de dégrillage	Solidi di grigliatura
+blueprint.material.deionized_water	Agua desionizada	Deionized water	Entionisiertes Wasser	Afioniseret vand	Eau déionisée	Acqua deionizzata
+blueprint.material.brine	Concentrado salino	Brine concentrate	Salzkonzentrat	Saltkoncentrat	Concentrat salin	Concentrato salino
+blueprint.material.wet_h	H₂ húmedo	Wet H₂	Feuchter H₂	Fugtig H₂	H₂ humide	H₂ umido
+blueprint.material.wet_o	O₂ húmedo	Wet O₂	Feuchter O₂	Fugtig O₂	O₂ humide	O₂ umido
+blueprint.material.separated_h	H₂ sin gotas	Droplet-free H₂	Tropfenfreier H₂	Dråbefri H₂	H₂ sans gouttelettes	H₂ senza gocce
+blueprint.material.condensate	Condensado	Condensate	Kondensat	Kondensat	Condensat	Condensato
+blueprint.material.treated_condensate	Condensado tratado	Treated condensate	Aufbereitetes Kondensat	Behandlet kondensat	Condensat traité	Condensato trattato
+blueprint.material.dry_h	H₂ puro seco	Dry pure H₂	Trockener reiner H₂	Tør ren H₂	H₂ pur sec	H₂ puro secco
+blueprint.material.regeneration_water	Agua de regeneración	Regeneration water	Regenerationswasser	Regenereringsvand	Eau de régénération	Acqua di rigenerazione
+blueprint.material.h_purge	H₂ de purga	H₂ purge gas	H₂-Spülgas	H₂-skyllegas	Gaz de purge H₂	Gas di spurgo H₂
+blueprint.material.sorted_solids	Material clasificado	Sorted solids	Sortierte Feststoffe	Sorterede faststoffer	Matière solide triée	Solidi selezionati
+blueprint.material.screening_reject	Rechazo de cribado	Screening reject	Siebrest	Sigterest	Refus de criblage	Scarto di vagliatura
+blueprint.material.treated_liquid	Efluente acondicionado	Conditioned effluent	Aufbereitetes Abwasser	Behandlet spildevand	Effluent conditionné	Effluente trattato
+blueprint.material.liquid_reject	Rechazo de tratamiento líquido	Liquid-treatment reject	Rückstand der Flüssigaufbereitung	Rest fra væskebehandling	Refus du traitement liquide	Scarto del trattamento liquido
+blueprint.material.treated_o	O₂ acondicionado	Conditioned O₂	Aufbereiteter O₂	Behandlet O₂	O₂ conditionné	O₂ trattato
+blueprint.material.treated_h	H₂ acondicionado	Conditioned H₂	Aufbereiteter H₂	Behandlet H₂	H₂ conditionné	H₂ trattato
+blueprint.material.h_reject	Rechazo del tratamiento de H₂	H₂ treatment reject	Rückstand der H₂-Aufbereitung	Rest fra H₂-behandling	Refus du traitement H₂	Scarto del trattamento H₂
+blueprint.material.prefiltered_water	Agua prefiltrada	Prefiltered water	Vorgefiltertes Wasser	Forfiltreret vand	Eau préfiltrée	Acqua prefiltrata
+blueprint.material.backwash	Lodo de retrolavado	Backwash sludge	Rückspülschlamm	Returskylsslam	Boues de contre-lavage	Fango di controlavaggio
+blueprint.material.alkaline_o	O₂ con arrastre alcalino	O₂ with alkaline carryover	O₂ mit Laugenmitriss	O₂ med alkalisk medrivning	O₂ avec entraînement alcalin	O₂ con trascinamento alcalino
+blueprint.material.separated_o	O₂ sin gotas	Droplet-free O₂	Tropfenfreier O₂	Dråbefri O₂	O₂ sans gouttelettes	O₂ senza gocce
+blueprint.material.alkaline_condensate	Condensado alcalino	Alkaline condensate	Alkalisches Kondensat	Alkalisk kondensat	Condensat alcalin	Condensato alcalino
+blueprint.material.dry_o	O₂ puro seco	Dry pure O₂	Trockener reiner O₂	Tør ren O₂	O₂ pur sec	O₂ puro secco
+blueprint.material.compressed_o	O₂ puro comprimido	Compressed pure O₂	Verdichteter reiner O₂	Komprimeret ren O₂	O₂ pur comprimé	O₂ puro compresso
+blueprint.material.o_purge	O₂ de purga	O₂ purge gas	O₂-Spülgas	O₂-skyllegas	Gaz de purge O₂	Gas di spurgo O₂
+blueprint.material.o_reject	Rechazo del tratamiento de O₂	O₂ treatment reject	Rückstand der O₂-Aufbereitung	Rest fra O₂-behandling	Refus du traitement O₂	Scarto del trattamento O₂
+blueprint.material.air	Aire ambiente	Ambient air	Umgebungsluft	Omgivelsesluft	Air ambiant	Aria ambiente
+blueprint.material.filtered_air	Aire filtrado	Filtered air	Gefilterte Luft	Filtreret luft	Air filtré	Aria filtrata
+blueprint.material.filter_dust	Polvo de filtro	Filter dust	Filterstaub	Filterstøv	Poussière de filtre	Polvere del filtro
+blueprint.material.wet_air	Aire comprimido húmedo	Wet compressed air	Feuchte Druckluft	Fugtig trykluft	Air comprimé humide	Aria compressa umida
+blueprint.material.pure_air	Aire comprimido purificado	Purified compressed air	Gereinigte Druckluft	Renset trykluft	Air comprimé purifié	Aria compressa purificata
+blueprint.material.desorbate	Desorbato de H₂O y CO₂	H₂O and CO₂ desorbate	H₂O- und CO₂-Desorbat	H₂O- og CO₂-desorbat	Désorbat de H₂O et CO₂	Desorbato di H₂O e CO₂
+blueprint.material.cooled_air	Aire preenfriado	Precooled air	Vorgekühlte Luft	Forkølet luft	Air prérefroidi	Aria preraffreddata
+blueprint.material.heat	Calor residual	Waste heat	Abwärme	Spildvarme	Chaleur résiduelle	Calore residuo
+blueprint.material.liquid_air	Aire parcialmente licuado	Partly liquefied air	Teilweise verflüssigte Luft	Delvist flydende luft	Air partiellement liquéfié	Aria parzialmente liquefatta
+blueprint.material.liquid_n	N₂ puro líquido	Pure liquid N₂	Reiner flüssiger N₂	Ren flydende N₂	N₂ liquide pur	N₂ liquido puro
+blueprint.material.rich_o	Corriente enriquecida en O₂	O₂-enriched stream	O₂-angereicherter Strom	O₂-beriget strøm	Flux enrichi en O₂	Flusso arricchito di O₂
+blueprint.material.subcooled_n	N₂ puro líquido subenfriado	Subcooled pure liquid N₂	Unterkühlter reiner Flüssig-N₂	Underkølet ren flydende N₂	N₂ liquide pur sous-refroidi	N₂ liquido puro sottoraffreddato
+blueprint.material.evaporated_n	N₂ evaporado	Evaporated N₂	Verdampfter N₂	Fordampet N₂	N₂ évaporé	N₂ evaporato
+blueprint.material.stored_n_purge	N₂ de purga del depósito	Tank purge N₂	N₂-Spülgas aus dem Tank	N₂-skyllegas fra tanken	N₂ de purge du réservoir	N₂ di spurgo del serbatoio
+blueprint.material.removed_heat	Calor evacuado	Removed heat	Abgeführte Wärme	Bortledt varme	Chaleur évacuée	Calore evacuato
+blueprint.material.cooling_reject	Rechazo de refrigeración	Cooling reject	Kühlrücklauf	Kølerest	Rejet de refroidissement	Scarto di raffreddamento
+blueprint.material.treated_gas	Corriente acondicionada	Conditioned gas stream	Aufbereiteter Gasstrom	Behandlet gasstrøm	Flux de gaz conditionné	Flusso di gas trattato
+blueprint.material.gas_reject	Rechazo del tratamiento de gases	Gas-treatment reject	Rückstand der Gasaufbereitung	Rest fra gasbehandling	Refus du traitement des gaz	Scarto del trattamento dei gas
+blueprint.material.rock	Roca de yacimiento	Deposit rock	Lagerstättengestein	Bjergart fra forekomst	Roche du gisement	Roccia del giacimento
+blueprint.material.raw_s	Mineral bruto con azufre	Raw sulfur ore	Schwefel-Roherz	Rå svovlmalm	Minerai brut de soufre	Minerale grezzo di zolfo
+blueprint.material.waste_rock	Roca estéril	Waste rock	Abraumgestein	Gråbjerg	Roche stérile	Roccia sterile
+blueprint.material.crushed_s	Mineral triturado	Crushed ore	Zerkleinertes Erz	Knust malm	Minerai concassé	Minerale frantumato
+blueprint.material.dry_fines	Finos secos de trituración	Dry crushing fines	Trockene Brechfeinteile	Tørt knusefinstof	Fines sèches de concassage	Fini secchi di frantumazione
+blueprint.material.hot_slurry	Pulpa caliente con azufre	Hot sulfur slurry	Heiße Schwefelsuspension	Varm svovlopslæmning	Pulpe chaude soufrée	Polpa calda di zolfo
+blueprint.material.purge_steam	Vapor de purga	Purge steam	Spüldampf	Skylledamp	Vapeur de purge	Vapore di spurgo
+blueprint.material.cooled_slurry	Pulpa enfriada con azufre granular	Cooled granular sulfur slurry	Gekühlte Suspension mit körnigem Schwefel	Afkølet opslæmning med svovlkorn	Pulpe refroidie de soufre granulaire	Polpa raffreddata di zolfo granulare
+blueprint.material.flotation_slurry	Pulpa preparada para flotación	Flotation-ready slurry	Flotationsfertige Suspension	Opslæmning klar til flotation	Pulpe prête pour la flottation	Polpa pronta per la flottazione
+blueprint.material.wet_fines	Finos húmedos	Wet fines	Feuchte Feinteile	Vådt finstof	Fines humides	Fini umidi
+blueprint.material.concentrated_s	Concentrado húmedo de azufre	Wet sulfur concentrate	Feuchtes Schwefelkonzentrat	Fugtigt svovlkoncentrat	Concentré humide de soufre	Concentrato umido di zolfo
+blueprint.material.tailings	Relave húmedo	Wet tailings	Feuchte Aufbereitungsrückstände	Vådt tailings	Résidus humides de flottation	Residui umidi di flottazione
+blueprint.material.molten_s	Azufre fundido con sólidos finos	Molten sulfur with fines	Schwefelschmelze mit Feinteilen	Smeltet svovl med finstof	Soufre fondu avec fines	Zolfo fuso con solidi fini
+blueprint.material.process_water	Agua de proceso	Process water	Prozesswasser	Procesvand	Eau de procédé	Acqua di processo
+blueprint.material.granular_s	Azufre puro granulado	Pure granular sulfur	Reiner granulierter Schwefel	Rent granuleret svovl	Soufre pur granulé	Zolfo puro granulare
+blueprint.material.filter_cake	Torta de filtración	Filter cake	Filterkuchen	Filterkage	Gâteau de filtration	Panello di filtrazione
+blueprint.material.loading_fines	Finos de carga	Loading fines	Verladefeinteile	Finstof fra påfyldning	Fines de chargement	Fini di carico
+blueprint.material.drained_solids	Sólido desaguado	Dewatered solids	Entwässerte Feststoffe	Afvandede faststoffer	Solides déshydratés	Solidi disidratati
+blueprint.material.filtrate	Filtrado residual	Residual filtrate	Restfiltrat	Restfiltrat	Filtrat résiduel	Filtrato residuo
 machine.1	Pulsador automático	Automatic clicker	Automatischer Klicker	Automatisk klikker	Cliqueur automatique	Cliccatore automatico
 machine.2	Pulsador mejorado	Improved clicker	Verbesserter Klicker	Forbedret klikker	Cliqueur amélioré	Cliccatore migliorato
 machine.3	Pulsador avanzado	Advanced clicker	Fortgeschrittener Klicker	Avanceret klikker	Cliqueur avancé	Cliccatore avanzato
 machine.4	Pulsador industrial	Industrial clicker	Industrieller Klicker	Industriel klikker	Cliqueur industriel	Cliccatore industriale
 machine.level_name	{0} (Nivel {1})	{0} (Level {1})	{0} (Stufe {1})	{0} (Niveau {1})	{0} (Niveau {1})	{0} (Livello {1})
 settings.title	Opciones	Settings	Einstellungen	Indstillinger	Options	Impostazioni
+settings.music	Música · {0}	Music · {0}	Musik · {0}	Musik · {0}	Musique · {0}	Musica · {0}
+settings.effects	Sonidos · {0}	Sounds · {0}	Töne · {0}	Lyde · {0}	Sons · {0}	Suoni · {0}
+settings.on	Sí	On	An	Til	Oui	Sì
+settings.off	No	Off	Aus	Fra	Non	No
+settings.volume	{0} %	{0}%	{0} %	{0} %	{0} %	{0}%
+settings.lower	−	−	−	−	−	−
+settings.raise	+	+	+	+	+	+
 settings.language	Idioma	Language	Sprache	Sprog	Langue	Lingua
 settings.text_size	Tamaño del texto	Text size	Textgröße	Tekststørrelse	Taille du texte	Dimensione del testo
 settings.color_mode	Modo de color	Color mode	Farbmodus	Farvetilstand	Mode de couleur	Modalità colore
@@ -114,6 +246,9 @@ color.tritanopia	Tritanopia	Tritanopia	Tritanopie	Tritanopi	Tritanopie	Tritanopi
 save.error	No se ha podido guardar la partida.	The game could not be saved.	Das Spiel konnte nicht gespeichert werden.	Spillet kunne ikke gemmes.	La partie n'a pas pu être sauvegardée.	Impossibile salvare la partita.
 save.corrupt	No se ha podido cargar la partida guardada. Puedes iniciar una nueva partida.	The saved game could not be loaded. You can start a new game.	Der Spielstand konnte nicht geladen werden. Du kannst ein neues Spiel beginnen.	Det gemte spil kunne ikke indlæses. Du kan starte et nyt spil.	La sauvegarde n'a pas pu être chargée. Vous pouvez commencer une nouvelle partie.	Impossibile caricare la partita salvata. Puoi iniziare una nuova partita.
 research.list_title	Descubrimientos	Discoveries	Entdeckungen	Opdagelser	Découvertes	Scoperte
+engineering.all	Todo	All	Alle	Alle	Tout	Tutto
+engineering.filter	Filtrar por: {0}  ▼	Filter by: {0}  ▼	Filtern nach: {0}  ▼	Filtrér efter: {0}  ▼	Filtrer par : {0}  ▼	Filtra per: {0}  ▼
+engineering.empty	No hay máquinas ni mejoras disponibles para este filtro.	No machines or upgrades are available for this filter.	Für diesen Filter sind keine Maschinen oder Upgrades verfügbar.	Der er ingen maskiner eller opgraderinger til dette filter.	Aucune machine ni amélioration disponible pour ce filtre.	Nessuna macchina o miglioria disponibile per questo filtro.
 engineering.list_title	Fabricación y mejoras	Manufacturing and upgrades	Herstellung und Upgrades	Fremstilling og opgraderinger	Fabrication et améliorations	Fabbricazione e potenziamenti
 research.1	Automatización básica	Basic automation	Grundlegende Automatisierung	Grundlæggende automatisering	Automatisation de base	Automazione di base
 research.2	Automatización mejorada	Improved automation	Verbesserte Automatisierung	Forbedret automatisering	Automatisation améliorée	Automazione migliorata

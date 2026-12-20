@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6978235615041607104}
   - component: {fileID: 2132865219812704078}
   - component: {fileID: 2976932870039393939}
+  - component: {fileID: 9876000049}
   - component: {fileID: 7494686113755425230}
   - component: {fileID: 8182045588421440240}
   - component: {fileID: 4240881783982457487}
@@ -95,6 +96,19 @@ MonoBehaviour:
   target: {fileID: 2132865219812704078}
   normalColor: {r: 0.84, g: 0.86, b: 0.89, a: 1}
   paletteIndex: -1
+--- !u!114 &9876000049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86147829662354304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 7494686113755425230}
 --- !u!114 &7494686113755425230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -526,6 +540,7 @@ GameObject:
   - component: {fileID: 3929998993811118014}
   - component: {fileID: 1876317648130563483}
   - component: {fileID: 5888942746311600980}
+  - component: {fileID: 9876000050}
   - component: {fileID: 6513234331271775311}
   - component: {fileID: 189527033503416414}
   - component: {fileID: 8406643163617898636}
@@ -609,6 +624,19 @@ MonoBehaviour:
   target: {fileID: 1876317648130563483}
   normalColor: {r: 0.84, g: 0.86, b: 0.89, a: 1}
   paletteIndex: -1
+--- !u!114 &9876000050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1368845958008347824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 6513234331271775311}
 --- !u!114 &6513234331271775311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -818,6 +846,7 @@ GameObject:
   - component: {fileID: 5419726020212541465}
   - component: {fileID: 5479611444930155589}
   - component: {fileID: 5517648895649205476}
+  - component: {fileID: 9876000051}
   - component: {fileID: 4832173409292384261}
   - component: {fileID: 8664280872474365443}
   - component: {fileID: 8042821333532688197}
@@ -901,6 +930,19 @@ MonoBehaviour:
   target: {fileID: 5479611444930155589}
   normalColor: {r: 0.88, g: 0.77, b: 1, a: 1}
   paletteIndex: 4
+--- !u!114 &9876000051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1598800456897870837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 4832173409292384261}
 --- !u!114 &4832173409292384261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1221,6 +1263,7 @@ GameObject:
   - component: {fileID: 3211107303602491610}
   - component: {fileID: 6331453384542758854}
   - component: {fileID: 7244184466928151151}
+  - component: {fileID: 9876000052}
   - component: {fileID: 1691505536052120044}
   - component: {fileID: 1390890268653935488}
   - component: {fileID: 6698461474563896419}
@@ -1304,6 +1347,19 @@ MonoBehaviour:
   target: {fileID: 6331453384542758854}
   normalColor: {r: 0.75, g: 0.9, b: 0.77, a: 1}
   paletteIndex: 1
+--- !u!114 &9876000052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2206069940992512485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 1691505536052120044}
 --- !u!114 &1691505536052120044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1624,6 +1680,7 @@ GameObject:
   - component: {fileID: 8901035808964062518}
   - component: {fileID: 6534691720156768248}
   - component: {fileID: 418231752990587394}
+  - component: {fileID: 9876000053}
   - component: {fileID: 2007289042840221851}
   - component: {fileID: 3709885620279037911}
   - component: {fileID: 1945608380104655320}
@@ -1707,6 +1764,19 @@ MonoBehaviour:
   target: {fileID: 6534691720156768248}
   normalColor: {r: 0.71, g: 0.83, b: 1, a: 1}
   paletteIndex: 0
+--- !u!114 &9876000053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4019830003749976294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 2007289042840221851}
 --- !u!114 &2007289042840221851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1805,6 +1875,7 @@ GameObject:
   - component: {fileID: 4224034325051130077}
   - component: {fileID: 999229845476609730}
   - component: {fileID: 6345199137198387979}
+  - component: {fileID: 9876000054}
   - component: {fileID: 6574905309273663536}
   - component: {fileID: 3625985361395134547}
   - component: {fileID: 4586503998397178234}
@@ -1888,6 +1959,19 @@ MonoBehaviour:
   target: {fileID: 999229845476609730}
   normalColor: {r: 1, g: 0.85, b: 0.65, a: 1}
   paletteIndex: 2
+--- !u!114 &9876000054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4777787079115032174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 6574905309273663536}
 --- !u!114 &6574905309273663536
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1986,6 +2070,7 @@ GameObject:
   - component: {fileID: 1641507299308232902}
   - component: {fileID: 3443040969179246726}
   - component: {fileID: 5986796354149906788}
+  - component: {fileID: 9876000055}
   - component: {fileID: 6994018844438604850}
   - component: {fileID: 4482931667512369762}
   - component: {fileID: 434405144729365219}
@@ -2069,6 +2154,19 @@ MonoBehaviour:
   target: {fileID: 3443040969179246726}
   normalColor: {r: 1, g: 0.95, b: 0.62, a: 1}
   paletteIndex: 3
+--- !u!114 &9876000055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5002570075331436727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 6994018844438604850}
 --- !u!114 &6994018844438604850
 MonoBehaviour:
   m_ObjectHideFlags: 0

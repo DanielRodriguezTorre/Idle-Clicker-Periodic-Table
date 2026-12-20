@@ -16,7 +16,9 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>El tamaño original del texto cuando la opción está en normal.</summary>
         public int baseFontSize = 24;
 
+        /// <summary>Los valores que se insertan en la traducción se conservan al cambiar de idioma.</summary>
         object[] arguments;
+        /// <summary>Si hay una clave, el primer valor se vuelve a traducir al refrescar el texto.</summary>
         string firstArgumentKey;
 
         /// <summary>Al activar el texto, se empieza a escuchar cambios de opciones y se actualiza de entrada.</summary>

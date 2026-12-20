@@ -10,8 +10,7 @@ namespace IdleClickerPeriodicTable.Presentation
         {
             title.key = "machine.level_name";
             title.SetLocalizedArguments(entry.NameKey, entry.StaffLevel);
-            description.key = entry.Profession == StaffProfession.Research
-                ? "staff.upgrade.research_effect" : "staff.upgrade.engineering_effect";
+            description.key = entry.Profession == StaffProfession.Research ? "staff.upgrade.research_effect" : "staff.upgrade.engineering_effect";
             description.SetArguments(entry.StaffLevel);
         }
     }

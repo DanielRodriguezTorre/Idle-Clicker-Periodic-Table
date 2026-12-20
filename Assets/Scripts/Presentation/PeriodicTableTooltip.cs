@@ -8,21 +8,27 @@ namespace IdleClickerPeriodicTable.Presentation
     /// <summary>Junto a la casilla aparece el aviso de bloqueo, la ficha del elemento o su plano.</summary>
     public sealed class PeriodicTableTooltip : MonoBehaviour
     {
+        /// <summary>Separación entre la casilla y el panel que aparece junto a ella.</summary>
         const float Gap = 8;
 
-        /// <summary>El fondo y el mensaje de la versión compacta para una casilla bloqueada.</summary>
+        /// <summary>Fondo compacto del aviso de investigación pendiente.</summary>
         [SerializeField] Image lockedBackground;
+        /// <summary>El mensaje de bloqueo aparece mientras falte investigar el elemento.</summary>
         [SerializeField] GameObject lockedMessage;
 
-        /// <summary>El panel y el texto traducible de la ficha científica.</summary>
+        /// <summary>Panel que contiene la ficha científica del elemento.</summary>
         [SerializeField] RectTransform detailPanel;
+        /// <summary>El texto de la ficha combina los datos de la casilla con el nombre traducido.</summary>
         [SerializeField] LocalizedText details;
 
         /// <summary>El plano dispone de espacio para mostrar sus pasos en líneas separadas.</summary>
         [SerializeField] RectTransform planPanel;
+        /// <summary>El texto del plano reúne el nombre del elemento y sus pasos de fabricación.</summary>
         [SerializeField] LocalizedText plan;
 
+        /// <summary>La casilla que abrió el panel permite ignorar los avisos de salida de otras casillas.</summary>
         RectTransform source;
+        /// <summary>El identificador y la clave del nombre permiten traducir de nuevo el plano fijado.</summary>
         string pinnedElement, pinnedNameKey;
 
         /// <summary>La consulta se actualiza si cambia el idioma mientras está abierta.</summary>
@@ -98,7 +104,8 @@ namespace IdleClickerPeriodicTable.Presentation
                 if (steps.Length > 0)
                     steps.Append('\n');
 
-                steps.Append(++stepNumber).Append(". ").Append(GamePreferences.Translate(entry.NameKey));
+                steps.Append(GamePreferences.Translate("blueprint.step", ++stepNumber,
+                    GamePreferences.Translate(entry.NameKey), entry.Id));
             }
 
             plan.SetLocalizedArguments(pinnedNameKey, "\n", steps.ToString());

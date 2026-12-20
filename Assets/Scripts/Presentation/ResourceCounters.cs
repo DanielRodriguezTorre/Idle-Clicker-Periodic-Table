@@ -9,6 +9,7 @@ namespace IdleClickerPeriodicTable.Presentation
         public LocalizedText money, science, ingenuity;
         /// <summary>El aviso del menú que aparece si falla el guardado.</summary>
         public GameObject saveWarning;
+        /// <summary>La sesión aporta los saldos actuales y el resultado del último guardado.</summary>
         GameSession session;
 
         /// <summary>El menú escucha los cambios de la sesión y muestra sus números nada más activarse.</summary>

@@ -16,6 +16,9 @@ namespace IdleClickerPeriodicTable
         /// <summary>Los valores de producción y los costes del personal que se pueden ajustar desde el proyecto.</summary>
         public GameBalance balance;
 
+        /// <summary>Canales de música y efectos compartidos por todas las escenas.</summary>
+        [field: SerializeField] public GameAudio Audio { get; private set; }
+
         /// <summary>Cada cuántos segundos reales se guarda automáticamente mientras hay una partida en marcha.</summary>
         [Min(1)] public float autosaveSeconds = 30;
 
@@ -34,6 +37,9 @@ namespace IdleClickerPeriodicTable
         /// <summary>Aquí se llevan los descubrimientos de los elementos, sus máquinas y las mejoras de personal.</summary>
         public ProductionResearchService ProductionResearch { get; private set; }
 
+        /// <summary>Los planos siguen produciendo aunque esté abierta otra pantalla.</summary>
+        public ProductionBlueprints Blueprints { get; private set; }
+
         /// <summary>Indica si hay una partida en marcha.</summary>
         public bool IsPlaying { get; private set; }
 
@@ -49,14 +55,18 @@ namespace IdleClickerPeriodicTable
         /// <summary>Se avisa cuando aparece al menos un descubrimiento científico nuevo.</summary>
         public event Action NewScientificDiscoveries;
 
+        /// <summary>El tiempo de simulación sobrante se conserva para el siguiente segundo de producción.</summary>
         double secondTimer;
+        /// <summary>El guardado automático cuenta el tiempo real desde el último intervalo.</summary>
         float saveTimer;
+        /// <summary>El aviso de descubrimiento queda pendiente hasta que una pantalla lo recoge.</summary>
         bool discoveryNoticePending;
 
-        // La referencia se limpia al entrar en Play, incluso si Unity no recarga el dominio.
+        /// <summary>La referencia se limpia al entrar en Play, incluso si Unity no recarga el dominio.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetSessionReference() => Instance = null;
 
+        /// <summary>Se conserva una sola sesión entre escenas y se preparan el audio y los servicios de la partida.</summary>
         void Awake()
         {
             // Cada escena trae una sesión en su prefab, pero solo debe quedar la primera.
@@ -69,6 +79,7 @@ namespace IdleClickerPeriodicTable
             Instance = this;
             DontDestroyOnLoad(gameObject);
             GamePreferences.Load();
+            Audio.Initialize();
             State = new();
 
             // Esto permite probar una pantalla directamente desde el editor sin pasar por Inicio.
@@ -85,13 +96,21 @@ namespace IdleClickerPeriodicTable
                 IsPlaying = sceneName != "Configuracion";
             }
 
+            InitializeServices();
+            discoveryNoticePending = CheckDiscoveries();
+        }
+
+        /// <summary>Al cambiar de partida se conectan todos los servicios al mismo estado.</summary>
+        void InitializeServices()
+        {
             Economy = new(State, balance);
             Staff = new(State, balance);
             Automation = new(State, balance);
             ProductionResearch = new(State);
-            discoveryNoticePending = CheckDiscoveries();
+            Blueprints = new(State, ProductionResearch);
         }
 
+        /// <summary>Se procesan los segundos completos de simulación y se comprueba si toca guardar la partida.</summary>
         void Update()
         {
             if (!IsPlaying) 
@@ -106,6 +125,7 @@ namespace IdleClickerPeriodicTable
                 // Primero entra el dinero de las máquinas, después se comprueba si alcanza para el personal.
                 Economy.Tick();
                 Staff.Tick();
+                Blueprints.Tick();
                 PublishChanges(CheckDiscoveries());
 
                 ProductionTick?.Invoke();
@@ -125,10 +145,7 @@ namespace IdleClickerPeriodicTable
         public bool NewGame()
         {
             State = new();
-            Economy = new(State, balance);
-            Staff = new(State, balance);
-            Automation = new(State, balance);
-            ProductionResearch = new(State);
+            InitializeServices();
             discoveryNoticePending = false;
             secondTimer = 0;
             saveTimer = 0;
@@ -150,10 +167,7 @@ namespace IdleClickerPeriodicTable
 
             State = saved;
             GamePreferences.LoadStaffWork(State);
-            Economy = new(State, balance);
-            Staff = new(State, balance);
-            Automation = new(State, balance);
-            ProductionResearch = new(State);
+            InitializeServices();
             discoveryNoticePending = CheckDiscoveries();
             secondTimer = 0;
             saveTimer = 0;
@@ -200,10 +214,12 @@ namespace IdleClickerPeriodicTable
         /// <param name="working">Si es verdadero, los investigadores pueden cobrar y producir.</param>
         public void SetResearchersWorking(bool working)
         {
-            if (!IsPlaying || State.researchersPaused == !working)
+            bool paused = !working;
+
+            if (!IsPlaying || State.researchersPaused == paused)
                 return;
 
-            State.researchersPaused = !working;
+            State.researchersPaused = paused;
             Changed?.Invoke();
         }
 
@@ -211,10 +227,12 @@ namespace IdleClickerPeriodicTable
         /// <param name="working">Si es verdadero, los ingenieros pueden cobrar y producir.</param>
         public void SetEngineersWorking(bool working)
         {
-            if (!IsPlaying || State.engineersPaused == !working)
+            bool paused = !working;
+
+            if (!IsPlaying || State.engineersPaused == paused)
                 return;
 
-            State.engineersPaused = !working;
+            State.engineersPaused = paused;
             Changed?.Invoke();
         }
 
@@ -243,13 +261,6 @@ namespace IdleClickerPeriodicTable
         {
             if (IsPlaying && ProductionResearch.Build(entry))
                 PublishChanges(entry.IsStaffUpgrade && ProductionResearch.CheckDiscoveries());
-        }
-
-        /// <summary>Se compra el siguiente nivel de un modelo de producción y se avisa a las pantallas.</summary>
-        public void UpgradeProductionMachine(ProductionDefinition entry, int level)
-        {
-            if (IsPlaying && ProductionResearch.Upgrade(entry, level))
-                Changed?.Invoke();
         }
 
         /// <summary>Se usa | para revisar los dos catálogos, aunque el primero ya haya encontrado novedades.</summary>
@@ -317,15 +328,17 @@ namespace IdleClickerPeriodicTable
             return true;
         }
 
+        /// <summary>Se intenta guardar la partida activa al cerrar el juego.</summary>
         void OnApplicationQuit() => Save();
 
+        /// <summary>Se guarda la partida al entrar en pausa, sin repetir el guardado al volver.</summary>
         void OnApplicationPause(bool paused)
         {
-            // La partida también se guarda cuando la aplicación entra en pausa.
             if (paused) 
                 Save();
         }
 
+        /// <summary>Solo se borra la referencia global si se destruye la sesión que la ocupa.</summary>
         void OnDestroy()
         {
             if (Instance == this) 

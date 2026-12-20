@@ -14,11 +14,14 @@ namespace IdleClickerPeriodicTable.Presentation
         public Outline activeOutline;
 
         // Se conserva la pantalla de origen para que Volver lleve al mismo sitio.
+        /// <summary>Escena a la que se vuelve al cerrar las opciones.</summary>
         static string settingsOrigin = "Inicio";
 
+        /// <summary>Al arrancar se vuelve a usar Inicio como destino de regreso predeterminado.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetOrigin() => settingsOrigin = "Inicio";
 
+        /// <summary>Se resalta el acceso que corresponde a la escena abierta.</summary>
         void OnEnable()
         {
             if (activeOutline != null)

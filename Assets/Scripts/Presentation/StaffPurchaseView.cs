@@ -18,6 +18,7 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>Lo que cuestan por segundo las profesiones activas, se muestra abajo en el centro.</summary>
         public LocalizedText totalUpkeepLabel;
 
+        /// <summary>La sesión permite consultar los costes y contratar personal.</summary>
         GameSession session;
 
         /// <summary>Los controles se actualizan con los cambios de la sesión mientras la vista está activa.</summary>

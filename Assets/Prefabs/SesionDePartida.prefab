@@ -10,6 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7563321936563954558}
   - component: {fileID: 9193291611170848885}
+  - component: {fileID: 970001}
+  - component: {fileID: 970002}
+  - component: {fileID: 970003}
   m_Layer: 0
   m_Name: SesionDePartida
   m_TagString: Untagged
@@ -46,3 +49,79 @@ MonoBehaviour:
   m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.GameSession
   balance: {fileID: 11400000, guid: 4b9525e5dc88f5f47b90a1083b92cb55, type: 2}
   autosaveSeconds: 30
+  <Audio>k__BackingField: {fileID: 970003}
+--- !u!82 &970001
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7230451609661998537}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+--- !u!82 &970002
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7230451609661998537}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+--- !u!114 &970003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7230451609661998537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2840e74f34c4d9bab56381cfb3cf2d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.GameAudio
+  music: {fileID: 970001}
+  effects: {fileID: 970002}
+  tracks:
+  - {fileID: 8300000, guid: e655de9834ba41e6a50d9b685fdd5c46, type: 3}
+  - {fileID: 8300000, guid: a3781719299e4da1ad138be9de24a714, type: 3}
+  - {fileID: 8300000, guid: ea35e68567cc44f6a53227dd5643597f, type: 3}
+  - {fileID: 8300000, guid: 3ddb4258ae6d46dbaaf2b0e1a69d353a, type: 3}
+  - {fileID: 8300000, guid: ca612dc09ea24cd0874af14dc9e4370f, type: 3}
+  - {fileID: 8300000, guid: db9b1c78cfbb491f9e4470f231747c6d, type: 3}
+  - {fileID: 8300000, guid: a9bb0788c77e45129ecbc4e73b524bdf, type: 3}
+  - {fileID: 8300000, guid: bcff95b0ad9743cab305ec013b657b23, type: 3}
+  - {fileID: 8300000, guid: 4eee671855644ec082daf76bfa8921a3, type: 3}
+  - {fileID: 8300000, guid: 731a27b78dd84cb78b5ebab68191f48d, type: 3}
+  click: {fileID: 8300000, guid: 10c07ce5817b499aa66a296ed43f552e, type: 3}
+  error: {fileID: 8300000, guid: d3e1bbe2ae2e435ab7de503b3539a05a, type: 3}
+  discovery: {fileID: 8300000, guid: 0bfd782ebfb7407a981f4fa8d767e7c4, type: 3}
+  success: {fileID: 8300000, guid: d3be5b640f634e92a06793f85186136d, type: 3}

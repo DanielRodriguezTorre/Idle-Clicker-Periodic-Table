@@ -31,9 +31,13 @@ namespace IdleClickerPeriodicTable.Presentation
             public Vector2 target;
         }
 
+        /// <summary>La lista conserva el movimiento de cada trabajador visible en el recinto.</summary>
         readonly List<Motion> motions = new();
+        /// <summary>La sesión avisa de los cambios de plantilla y de las pausas de trabajo.</summary>
         GameSession session;
+        /// <summary>Se recuerda la partida representada para renovar los trabajadores si cambia.</summary>
         GameState displayedState;
+        /// <summary>Los destinos de los trabajadores se eligen dentro de estos límites.</summary>
         Rect bounds;
 
         /// <summary>Indica si los círculos de esta profesión deben quedarse quietos.</summary>

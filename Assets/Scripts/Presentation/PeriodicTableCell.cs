@@ -15,13 +15,17 @@ namespace IdleClickerPeriodicTable.Presentation
 
         /// <summary>Los datos de la casilla según la tabla de la Royal Society of Chemistry.</summary>
         [SerializeField] int atomicNumber;
+        /// <summary>Estados de oxidación que aparecen en la ficha del elemento.</summary>
         [SerializeField] string oxidationStates;
 
         /// <summary>Las etiquetas ya preparadas en el prefab de la casilla.</summary>
         [SerializeField] Text numberLabel, symbolLabel, nameLabel, oxidationLabel;
 
+        /// <summary>La sesión avisa cuando se desbloquea la información del elemento.</summary>
         GameSession session;
+        /// <summary>Claves de traducción del nombre y del dato científico de la casilla.</summary>
         string nameKey, factKey;
+        /// <summary>Se recuerda si el elemento ya se investigó y si el puntero está sobre la casilla.</summary>
         bool researched, hovered;
 
         /// <summary>Solo las casillas con investigación escuchan los cambios de la partida y del idioma.</summary>
@@ -72,7 +76,12 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <param name="eventData">Datos del clic enviados por el sistema de eventos.</param>
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.button != PointerEventData.InputButton.Left || !researched || tooltip == null)
+            if (eventData.button != PointerEventData.InputButton.Left || tooltip == null)
+                return;
+
+            GameSession.Instance.Audio.Click(researched);
+
+            if (!researched)
                 return;
 
             if (!tooltip.TogglePlan((RectTransform)transform, elementId, nameKey) && hovered)

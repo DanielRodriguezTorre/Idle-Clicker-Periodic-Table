@@ -12,31 +12,38 @@ namespace IdleClickerPeriodicTable.Presentation
         [Serializable]
         sealed class UpgradeRow
         {
+            /// <summary>El botón permite comprar la mejora cuando se cumplen sus requisitos.</summary>
             public Button button;
+            /// <summary>Los textos muestran el efecto de la mejora y lo que cuesta comprarla.</summary>
             public LocalizedText description, cost;
         }
 
-        /// <summary>Cada fila representa un modelo con sus tres mejoras o una mejora de personal de un solo uso.</summary>
+        /// <summary>Cada fila permite fabricar un modelo base o aplicar una mejora de personal.</summary>
         [Serializable]
         sealed class ProductionRow
         {
             /// <summary>El identificador enlaza la fila con el catálogo y el progreso guardado.</summary>
             public string id;
+            /// <summary>El botón fabrica una unidad del modelo o aplica la mejora de personal de esta fila.</summary>
             public Button button;
+            /// <summary>Los textos muestran el nombre, la descripción, el coste y las unidades fabricadas del modelo.</summary>
             public LocalizedText name, description, cost, count;
-            public UpgradeRow[] upgrades;
-
+            /// <summary>La entrada del catálogo se recupera por su identificador al activar la pantalla.</summary>
             [NonSerialized] public ProductionDefinition entry;
-            [NonSerialized] public int shownLevel;
+            /// <summary>Indica si los textos fijos del modelo ya se han preparado para no repetir el trabajo.</summary>
+            [NonSerialized] public bool prepared;
+            /// <summary>La última cantidad mostrada permite refrescar el contador solo cuando cambia.</summary>
             [NonSerialized] public int shownCount;
         }
 
+        /// <summary>Las cuatro familias de automatizadores económicos tienen una fila cada una.</summary>
         const int MachineCount = 4;
+        /// <summary>La lista de mejoras reúne todos los niveles comprables de las cuatro familias.</summary>
         const int UpgradeCount = MachineCount * AutomationService.UpgradesPerMachine;
-        const int ProductionUpgradeCount = ProductionResearchService.MaxLevel - 1;
 
-        /// <summary>Las filas y los botones de los cuatro automatizadores económicos.</summary>
+        /// <summary>Las filas de los cuatro automatizadores económicos ya están preparadas en la escena.</summary>
         public GameObject[] rows;
+        /// <summary>Cada botón permite fabricar una unidad de su familia de automatizadores.</summary>
         public Button[] buttons;
 
         /// <summary>Los textos con el coste, la producción y la cantidad de cada familia de automatizadores.</summary>
@@ -48,6 +55,26 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>Los modelos de los cuatro elementos y las mejoras de personal comparten la misma lista.</summary>
         [SerializeField] ProductionRow[] productionRows;
 
+        /// <summary>El menú de filtros queda fuera de la lista para que no se desplace con las filas.</summary>
+        [SerializeField] GameObject filterMenu;
+        /// <summary>El texto del selector muestra la categoría elegida en el idioma actual.</summary>
+        [SerializeField] LocalizedText filterCaption;
+        /// <summary>El botón recupera el foco al cerrar el menú.</summary>
+        [SerializeField] Button filterButton;
+        /// <summary>Las opciones siguen el orden de la escena: Todo, Economía y los cuatro elementos.</summary>
+        [SerializeField] Button[] filterOptions;
+
+        /// <summary>La lista vuelve al principio al cambiar la selección.</summary>
+        [SerializeField] ScrollRect list;
+        /// <summary>Se muestra cuando todavía no hay filas investigadas de la categoría elegida.</summary>
+        [SerializeField] GameObject emptyMessage;
+
+        /// <summary>Cero muestra todo, uno economía y el resto sigue el orden de los planos.</summary>
+        int selectedFilter;
+        /// <summary>Un valor nulo muestra todo. El texto vacío coincide con las mejoras de personal del catálogo.</summary>
+        string elementFilter;
+
+        /// <summary>La sesión aporta los datos de la partida y avisa cuando hay que refrescar las filas.</summary>
         GameSession session;
 
         /// <summary>Se prepara la lista y se escuchan los cambios de la sesión mientras la pantalla está activa.</summary>
@@ -60,7 +87,7 @@ namespace IdleClickerPeriodicTable.Presentation
                 row.entry = ProductionCatalog.Find(row.id);
 
             session.Changed += Refresh;
-            Refresh();
+            ApplyFilter(0);
         }
 
         /// <summary>Se deja de escuchar a la sesión al salir de la pantalla.</summary>
@@ -68,6 +95,45 @@ namespace IdleClickerPeriodicTable.Presentation
         {
             if (session != null)
                 session.Changed -= Refresh;
+        }
+
+        /// <summary>Al abrir el menú, el teclado y el mando parten de la opción actual.</summary>
+        public void ToggleFilter()
+        {
+            filterMenu.SetActive(!filterMenu.activeSelf);
+            (filterMenu.activeSelf ? filterOptions[selectedFilter] : filterButton).Select();
+        }
+
+        /// <summary>La selección solo cambia las filas visibles, conservando sus índices de compra.</summary>
+        /// <param name="index">Posición de la opción en el desplegable.</param>
+        public void ApplyFilter(int index)
+        {
+            if (filterMenu.activeSelf)
+                ToggleFilter();
+
+            selectedFilter = index;
+            string key;
+
+            if (index == 0)
+            {
+                elementFilter = null;
+                key = "engineering.all";
+            }
+            else if (index == 1)
+            {
+                elementFilter = string.Empty;
+                key = "nav.economy";
+            }
+            else
+            {
+                elementFilter = BlueprintCatalog.Elements[index - 2];
+                key = "periodic_table.name." + elementFilter.ToLowerInvariant();
+            }
+
+            filterCaption.SetLocalizedArguments(key);
+            Refresh();
+            list.StopMovement();
+            list.content.anchoredPosition = Vector2.zero;
         }
 
         /// <summary>Se compra una unidad del automatizador que corresponde al botón.</summary>
@@ -91,15 +157,6 @@ namespace IdleClickerPeriodicTable.Presentation
                 session.BuildProductionMachine(entry);
         }
 
-        /// <summary>Se compra el nivel que corresponde a una de las tres mejoras de producción de la fila.</summary>
-        public void BuyProductionUpgrade(int slot)
-        {
-            int index = slot / ProductionUpgradeCount;
-
-            if (session != null && slot >= 0 && index < productionRows.Length && productionRows[index].entry is ProductionDefinition entry)
-                session.UpgradeProductionMachine(entry, slot % ProductionUpgradeCount + 2);
-        }
-
         /// <summary>Los textos de cada mejora de automatización muestran su producción y su precio.</summary>
         void PrepareAutomationUpgrades()
         {
@@ -116,9 +173,11 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>Se actualizan las filas de automatizadores y producción dentro de la misma lista.</summary>
         void Refresh()
         {
+            bool showEconomy = string.IsNullOrEmpty(elementFilter);
+
             for (int index = 0; index < MachineCount; index++)
             {
-                bool visible = index < session.State.researchLevel;
+                bool visible = showEconomy && index < session.State.researchLevel;
                 SetVisible(rows[index], visible);
 
                 if (!visible)
@@ -131,44 +190,48 @@ namespace IdleClickerPeriodicTable.Presentation
                 buttons[index].interactable = session.IsPlaying && session.Automation.CanBuyMachine(index);
             }
 
-            RefreshAutomationUpgrades();
-            RefreshProduction();
+            RefreshAutomationUpgrades(showEconomy);
+            bool hasAutomation = showEconomy && session.State.researchLevel > 0;
+            bool hasProduction = RefreshProduction();
+            SetVisible(emptyMessage, !hasAutomation && !hasProduction);
         }
 
         /// <summary>Aparecen las mejoras pendientes de las familias de automatizadores ya investigadas.</summary>
-        void RefreshAutomationUpgrades()
+        /// <param name="showEconomy">Incluye automatizadores en Todo y Economía.</param>
+        void RefreshAutomationUpgrades(bool showEconomy)
         {
             for (int slot = 0; slot < UpgradeCount; slot++)
             {
                 int index = slot / AutomationService.UpgradesPerMachine;
                 int level = AutomationUpgradeLevel(slot);
                 Button button = upgrades[slot].button;
-                bool visible = index < session.State.researchLevel && level > session.State.machineLevels[index];
+                bool visible = showEconomy && index < session.State.researchLevel && level > session.State.machineLevels[index];
 
                 button.interactable = visible && session.IsPlaying && session.Automation.CanBuyUpgrade(index, level);
                 SetVisible(button.gameObject, visible);
             }
         }
 
-        /// <summary>Los modelos investigados muestran su cantidad y nivel, las mejoras de personal desaparecen al aplicarlas.</summary>
-        void RefreshProduction()
+        /// <summary>Los modelos investigados muestran su cantidad y coste, las mejoras de personal desaparecen al aplicarlas.</summary>
+        /// <returns>Si aparece algún modelo o mejora con el filtro actual.</returns>
+        bool RefreshProduction()
         {
+            bool hasRows = false;
             var research = session.ProductionResearch;
 
             foreach (ProductionRow row in productionRows)
             {
                 var entry = row.entry;
-                bool visible = entry != null && research.IsResearched(entry.Id) && !research.IsStaffUpgradeApplied(entry);
+                bool visible = entry != null && (elementFilter == null || entry.Element == elementFilter)
+                    && research.IsResearched(entry.Id) && !research.IsStaffUpgradeApplied(entry);
 
                 if (!visible)
                 {
                     SetVisible(row.button.gameObject, false);
-
-                    foreach (UpgradeRow upgrade in row.upgrades)
-                        SetVisible(upgrade.button.gameObject, false);
-
                     continue;
                 }
+
+                hasRows = true;
 
                 if (entry.IsStaffUpgrade)
                 {
@@ -176,19 +239,10 @@ namespace IdleClickerPeriodicTable.Presentation
                     continue;
                 }
 
-                bool firstDisplay = row.shownLevel == 0;
+                bool firstDisplay = !row.prepared;
 
                 if (firstDisplay)
                     PrepareProductionRow(row);
-
-                int level = research.Level(entry.Id);
-
-                if (row.shownLevel != level)
-                {
-                    row.shownLevel = level;
-                    row.cost.SetArguments(entry.Money * level, entry.Ingenuity * level);
-                    row.description.SetLocalizedArguments("periodic_table.name." + entry.Element.ToLowerInvariant(), level);
-                }
 
                 int count = research.Count(entry.Id);
 
@@ -200,8 +254,9 @@ namespace IdleClickerPeriodicTable.Presentation
 
                 row.button.interactable = session.IsPlaying && research.CanBuild(entry);
                 SetVisible(row.button.gameObject, true);
-                RefreshProductionUpgrades(row, level);
             }
+
+            return hasRows;
         }
 
         /// <summary>La mejora de personal aparece hasta que se fabrica, con su coste fijo y sin contador de unidades.</summary>
@@ -221,41 +276,21 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>Los nombres y los costes fijos se preparan cuando el modelo aparece por primera vez.</summary>
         static void PrepareProductionRow(ProductionRow row)
         {
+            row.prepared = true;
             row.name.key = row.entry.NameKey;
             row.name.Refresh();
-
-            for (int offset = 0; offset < row.upgrades.Length; offset++)
-            {
-                int level = offset + 2;
-                UpgradeRow upgrade = row.upgrades[offset];
-                upgrade.description.key = "machine.level_name";
-                upgrade.description.SetLocalizedArguments(row.entry.NameKey, level);
-                upgrade.cost.SetArguments(row.entry.Money * level, row.entry.Ingenuity * level);
-            }
+            row.cost.SetArguments(row.entry.Money, row.entry.Ingenuity);
+            row.description.SetLocalizedArguments("periodic_table.name." + row.entry.Element.ToLowerInvariant());
         }
 
-        /// <summary>Aparecen las mejoras pendientes, solo se puede comprar la siguiente si alcanzan los recursos.</summary>
-        void RefreshProductionUpgrades(ProductionRow machine, int currentLevel)
-        {
-            var research = session.ProductionResearch;
-
-            for (int offset = 0; offset < machine.upgrades.Length; offset++)
-            {
-                UpgradeRow row = machine.upgrades[offset];
-                int level = offset + 2;
-                bool visible = level > currentLevel;
-
-                row.button.interactable = visible && session.IsPlaying && research.CanUpgrade(machine.entry, level);
-                SetVisible(row.button.gameObject, visible);
-            }
-        }
-
+        /// <summary>Se cambia la visibilidad de la fila solo si no coincide con la que se necesita.</summary>
         static void SetVisible(GameObject row, bool visible)
         {
             if (row.activeSelf != visible)
                 row.SetActive(visible);
         }
 
+        /// <summary>La posición dentro del grupo de mejoras se convierte en un nivel de automatización del dos al cinco.</summary>
         static int AutomationUpgradeLevel(int slot) => slot % AutomationService.UpgradesPerMachine + 2;
     }
 }

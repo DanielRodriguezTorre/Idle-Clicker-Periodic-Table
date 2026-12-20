@@ -15,6 +15,7 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>El texto que indica si esta profesión está trabajando o en pausa.</summary>
         public LocalizedText label;
 
+        /// <summary>La sesión permite consultar y cambiar la pausa de la profesión elegida.</summary>
         GameSession session;
 
         /// <summary>Al activar el control se muestra el estado de la sesión y se escuchan sus cambios.</summary>

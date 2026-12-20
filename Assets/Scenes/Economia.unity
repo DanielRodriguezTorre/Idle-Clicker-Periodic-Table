@@ -517,6 +517,7 @@ GameObject:
   - component: {fileID: 76483359}
   - component: {fileID: 76483357}
   - component: {fileID: 76483358}
+  - component: {fileID: 9876000021}
   - component: {fileID: 76483356}
   m_Layer: 0
   m_Name: ContratarIngeniero
@@ -525,6 +526,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &9876000021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76483355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 76483356}
 --- !u!114 &76483356
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3105,6 +3119,7 @@ GameObject:
   - component: {fileID: 1121101005}
   - component: {fileID: 1121101004}
   - component: {fileID: 1121101003}
+  - component: {fileID: 9876000022}
   - component: {fileID: 1121101002}
   - component: {fileID: 1121101001}
   m_Layer: 0
@@ -3150,6 +3165,19 @@ MonoBehaviour:
   researchers: 0
   toggle: {fileID: 1121101002}
   label: {fileID: 72938734}
+--- !u!114 &9876000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121100999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 1121101002}
 --- !u!114 &1121101002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3720,6 +3748,7 @@ GameObject:
   - component: {fileID: 1371850921}
   - component: {fileID: 1371850919}
   - component: {fileID: 1371850920}
+  - component: {fileID: 9876000023}
   - component: {fileID: 1371850918}
   m_Layer: 0
   m_Name: ContratarInvestigador
@@ -3728,6 +3757,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &9876000023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1371850917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 1371850918}
 --- !u!114 &1371850918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4092,6 +4134,7 @@ GameObject:
   - component: {fileID: 1515292593}
   - component: {fileID: 1515292592}
   - component: {fileID: 1515292591}
+  - component: {fileID: 9876000024}
   - component: {fileID: 1515292590}
   - component: {fileID: 1515292589}
   m_Layer: 0
@@ -4137,6 +4180,19 @@ MonoBehaviour:
   researchers: 1
   toggle: {fileID: 1515292590}
   label: {fileID: 32425959}
+--- !u!114 &9876000024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1515292587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 1515292590}
 --- !u!114 &1515292590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5225,6 +5281,7 @@ GameObject:
   - component: {fileID: 1999103009}
   - component: {fileID: 1999103008}
   - component: {fileID: 1999103007}
+  - component: {fileID: 9876000025}
   - component: {fileID: 1999103006}
   m_Layer: 0
   m_Name: AreaDeClic
@@ -5259,6 +5316,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 35}
   m_SizeDelta: {x: 1800, y: 590}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &9876000025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999103004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 1999103006}
 --- !u!114 &1999103006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5727,6 +5797,7 @@ GameObject:
   - component: {fileID: 9201130018}
   - component: {fileID: 9201130019}
   - component: {fileID: 9201130020}
+  - component: {fileID: 9876000026}
   - component: {fileID: 9201130021}
   m_Layer: 0
   m_Name: MultiplicadorDePrueba
@@ -6103,6 +6174,19 @@ MonoBehaviour:
   target: {fileID: 9201130019}
   normalColor: {r: 0, g: 0, b: 0, a: 0}
   paletteIndex: -1
+--- !u!114 &9876000026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9201130000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 9201130021}
 --- !u!114 &9201130021
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -18,6 +18,7 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>El texto que avisa si la partida no se puede leer o guardar.</summary>
         public LocalizedText errorMessage;
 
+        /// <summary>Se muestra Continuar si hay una partida guardada y se ocultan los avisos iniciales.</summary>
         void Start()
         {
             continueButton.gameObject.SetActive(GameSaveStore.Exists);
@@ -68,6 +69,7 @@ namespace IdleClickerPeriodicTable.Presentation
             #endif
         }
 
+        /// <summary>Se muestra el mensaje de error en el idioma seleccionado.</summary>
         void ShowError(string key)
         {
             errorMessage.key = key;

@@ -139,26 +139,17 @@ namespace IdleClickerPeriodicTable.Core
         /// <summary>La ciencia necesaria para descubrir un modelo es también lo que cuesta investigarlo.</summary>
         /// <param name="index">Índice del modelo, de cero a tres.</param>
         /// <returns>Coste en ciencia, o cero si su configuración falta o no es positiva.</returns>
-        public long ResearchCost(int index)
-        {
-            return ReadCost(balance.researchCosts, index);
-        }
+        public long ResearchCost(int index) => ReadCost(balance.researchCosts, index);
 
         /// <summary>Se consulta cuánto dinero y cuánto ingenio cuesta fabricar una unidad de un modelo.</summary>
         /// <param name="index">Índice del modelo, de cero a tres.</param>
         /// <returns>Coste de cada recurso, o cero si su configuración falta o no es positiva.</returns>
-        public long MachineCost(int index)
-        {
-            return ReadCost(balance.machineCosts, index);
-        }
+        public long MachineCost(int index) => ReadCost(balance.machineCosts, index);
 
         /// <summary>La producción base de una máquina con las mejoras de su familia, sin el multiplicador de prueba.</summary>
         /// <param name="index">Índice del modelo, de cero a tres.</param>
         /// <returns>Ingreso unitario, sin multiplicar por la cantidad fabricada, o cero si falta la tasa.</returns>
-        public BigInteger MachineRate(int index)
-        {
-            return MachineRate(index, state.machineLevels[index]);
-        }
+        public BigInteger MachineRate(int index) => MachineRate(index, state.machineLevels[index]);
 
         /// <summary>Se calcula la producción base de una máquina a ese nivel para mostrar la mejora, sin el multiplicador de prueba.</summary>
         /// <param name="index">Familia del automatizador, de cero a tres.</param>

@@ -10,19 +10,32 @@ namespace IdleClickerPeriodicTable.Presentation
     /// <summary>Las opciones de presentación y el último estado de trabajo se guardan en configuración.</summary>
     public static class GamePreferences
     {
+        /// <summary>Clave con la que se guarda el idioma elegido.</summary>
         const string LanguagePreference = "Presentation.Language";
+        /// <summary>Clave del tamaño de texto elegido para la interfaz.</summary>
         const string TextSizePreference = "Presentation.TextSize";
+        /// <summary>Clave de la paleta de colores seleccionada.</summary>
         const string ColorPreference = "Presentation.ColorMode";
+        /// <summary>Clave que recuerda si el personal de Investigación está en pausa.</summary>
         const string ResearchersPausedPreference = "Staff.ResearchersPaused";
+        /// <summary>Clave que recuerda si el personal de Ingeniería está en pausa.</summary>
         const string EngineersPausedPreference = "Staff.EngineersPaused";
+        /// <summary>La notación científica se usa solo para cantidades que superan este valor.</summary>
         const int ScientificNotationThreshold = 1_000_000;
         // Este orden tiene que coincidir con las columnas del archivo de traducciones y los botones de idioma.
+        /// <summary>Los códigos siguen el orden de las columnas del archivo de traducciones.</summary>
         static readonly string[] LanguageCodes = { "es", "en", "de", "da", "fr", "it" };
+        /// <summary>El tamaño pequeño, normal o grande se aplica sobre el tamaño original de cada texto.</summary>
         static readonly float[] TextScales = { 0.85f, 1f, 1.2f };
+        /// <summary>Cada clave reúne sus textos en el orden de los idiomas disponibles.</summary>
         static readonly Dictionary<string, string[]> Translations = new(StringComparer.Ordinal);
+        /// <summary>Evita que cada pantalla vuelva a cargar las preferencias de la sesión.</summary>
         static bool loaded;
+        /// <summary>Posición del idioma elegido dentro de cada fila de traducciones.</summary>
         static int languageIndex;
+        /// <summary>Índice de la escala de texto, con el tamaño normal como valor inicial.</summary>
         static int textSizeIndex = 1;
+        /// <summary>Paleta seleccionada para los gráficos de la interfaz.</summary>
         static int colorMode;
 
         /// <summary>Se avisa a las pantallas cuando cambia alguna opción.</summary>

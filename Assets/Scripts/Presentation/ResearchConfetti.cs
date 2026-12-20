@@ -26,12 +26,17 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>La posición y el giro de cada pieza, junto con su movimiento durante la celebración.</summary>
         struct PieceMotion
         {
+            /// <summary>Posición de partida y velocidad inicial de la pieza.</summary>
             public Vector2 start, velocity;
+            /// <summary>Orientación original de la pieza antes de empezar a girar.</summary>
             public Quaternion rotation;
+            /// <summary>Velocidad de giro con signo para que las piezas giren en ambos sentidos.</summary>
             public float spin;
         }
 
+        /// <summary>Cada pieza de la escena tiene sus propios datos de movimiento.</summary>
         PieceMotion[] motion;
+        /// <summary>Segundos que quedan de la celebración actual.</summary>
         float remaining;
 
         /// <summary>Se guardan la posición y el giro originales de las piezas para reiniciar cada celebración.</summary>
@@ -67,6 +72,7 @@ namespace IdleClickerPeriodicTable.Presentation
 
             remaining = duration;
             group.alpha = 1;
+            GameSession.Instance.Audio.Celebrate();
             enabled = true;
         }
 

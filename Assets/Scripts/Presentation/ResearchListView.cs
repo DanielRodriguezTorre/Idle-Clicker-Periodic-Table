@@ -43,6 +43,7 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>Las investigaciones de producción comparten el mismo contenido vertical.</summary>
         [SerializeField] ProductionRow[] productionRows;
 
+        /// <summary>La sesión aporta los descubrimientos disponibles y tramita las investigaciones.</summary>
         GameSession session;
 
         /// <summary>Cada fila se conecta a su entrada del catálogo mediante el identificador guardado en la escena.</summary>

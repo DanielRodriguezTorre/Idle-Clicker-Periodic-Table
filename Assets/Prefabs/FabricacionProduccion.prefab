@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1806627497}
   - component: {fileID: 1806627494}
   - component: {fileID: 1806627496}
+  - component: {fileID: 9876000046}
   - component: {fileID: 1806627493}
   - component: {fileID: 1806627495}
   m_Layer: 0
@@ -97,6 +98,19 @@ MonoBehaviour:
   target: {fileID: 1806627494}
   normalColor: {r: 0.84, g: 0.86, b: 0.89, a: 1}
   paletteIndex: -1
+--- !u!114 &9876000046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806627491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 1806627493}
 --- !u!114 &1806627493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -505,7 +519,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.LocalizedText
   target: {fileID: 2098881037}
-  key: production.model_level
+  key: production.model_plan
   baseFontSize: 20
 --- !u!1 &1167597740
 GameObject:

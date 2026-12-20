@@ -98,5 +98,11 @@ namespace IdleClickerPeriodicTable.Core
         /// <summary>Los descubrimientos de planos y personal, este progreso puede faltar en una partida antigua.</summary>
         [DataMember(EmitDefaultValue = false)]
         public Dictionary<string, ProductionProgress> productionProgress;
+
+        /// <summary>Los diseños y sus existencias se guardan por elemento, pueden faltar en una partida anterior a los planos.</summary>
+        [DataMember(EmitDefaultValue = false)] public List<BlueprintPlan> blueprints;
+
+        /// <summary>El último elemento consultado permite volver a abrir su plano al continuar.</summary>
+        [DataMember(EmitDefaultValue = false)] public string selectedProductionElement;
     }
 }

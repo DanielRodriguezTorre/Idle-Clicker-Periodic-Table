@@ -11,7 +11,9 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>Segundos visibles, incluidos los últimos 0,5 segundos de desvanecimiento.</summary>
         [Min(0.1f)] public float duration = 5;
 
+        /// <summary>La sesión avisa de los descubrimientos que aún no se han mostrado.</summary>
         GameSession session;
+        /// <summary>Segundos que faltan para que desaparezca el aviso.</summary>
         float remaining;
 
         /// <summary>Se escuchan los descubrimientos nuevos y se recoge cualquier aviso pendiente al cambiar de pantalla.</summary>
@@ -55,6 +57,7 @@ namespace IdleClickerPeriodicTable.Presentation
 
             remaining = Mathf.Max(0.1f, duration);
             group.alpha = 1;
+            GameSession.Instance.Audio.Discovery();
         }
 
         /// <summary>El aviso se desvanece al terminar su tiempo, sin impedir que se use la pantalla.</summary>

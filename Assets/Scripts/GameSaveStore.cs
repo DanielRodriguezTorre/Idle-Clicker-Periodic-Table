@@ -33,8 +33,7 @@ namespace IdleClickerPeriodicTable
                 state = (GameState)Serializer.ReadObject(file);
                 return state != null;
             }
-            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException
-                || exception is ArgumentException || exception is SerializationException || exception is FormatException || exception is XmlException)
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or ArgumentException or SerializationException or FormatException or XmlException)
             {
                 Debug.LogWarning("No se pudo leer la partida: " + GetErrorReason(exception) + " (código " + exception.HResult + ").");
                 return false;
@@ -59,23 +58,19 @@ namespace IdleClickerPeriodicTable
 
                 return true;
             }
-            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException || exception is SerializationException)
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or SerializationException)
             {
                 Debug.LogWarning("No se pudo guardar la partida: " + GetErrorReason(exception) + " (código " + exception.HResult + ").");
                 return false;
             }
         }
 
-        static string GetErrorReason(Exception exception)
+        /// <summary>El motivo del fallo se muestra en español aunque el sistema use otro idioma.</summary>
+        static string GetErrorReason(Exception exception) => exception switch
         {
-            // El mensaje de .NET depende del idioma del sistema, por eso el motivo se explica aquí en español.
-            if (exception is UnauthorizedAccessException)
-                return "no hay permisos para acceder al archivo";
-
-            if (exception is ArgumentException || exception is SerializationException || exception is FormatException || exception is XmlException)
-                return "el archivo o su contenido no es válido";
-
-            return "se ha producido un error de entrada o salida";
-        }
+            UnauthorizedAccessException => "no hay permisos para acceder al archivo",
+            ArgumentException or SerializationException or FormatException or XmlException => "el archivo o su contenido no es válido",
+            _ => "se ha producido un error de entrada o salida"
+        };
     }
 }

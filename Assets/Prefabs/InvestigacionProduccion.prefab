@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 955014445}
   - component: {fileID: 955014442}
   - component: {fileID: 955014444}
+  - component: {fileID: 9876000047}
   - component: {fileID: 955014441}
   - component: {fileID: 955014443}
   m_Layer: 0
@@ -541,6 +542,19 @@ MonoBehaviour:
   target: {fileID: 955014442}
   normalColor: {r: 0.84, g: 0.86, b: 0.89, a: 1}
   paletteIndex: -1
+--- !u!114 &9876000047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955014439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 955014441}
 --- !u!114 &955014441
 MonoBehaviour:
   m_ObjectHideFlags: 0

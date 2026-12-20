@@ -18,15 +18,19 @@ namespace IdleClickerPeriodicTable.Presentation
         /// <summary>Un texto flotante por familia para mostrar lo que acaba de producir.</summary>
         public LocalizedText[] floatingTexts;
         // Estos grupos permiten desvanecer los textos sin desactivar sus objetos.
+        /// <summary>Cada grupo permite desvanecer el texto de un automatizador por separado.</summary>
         public CanvasGroup[] floatingGroups;
         /// <summary>La casilla de prueba que ya está preparada en la escena de Economía.</summary>
         [SerializeField] Toggle testMultiplier;
 
-        readonly Vector2[] startingPositions = new Vector2[4];
-        readonly float[] remainingTimes = new float[4];
+        /// <summary>Se reutiliza una animación por cada familia de automatizadores.</summary>
+        readonly FloatingProduction[] productionAnimations = new FloatingProduction[4];
+        /// <summary>Los niveles ya visibles permiten detectar qué filas necesitan actualizarse.</summary>
         readonly int[] shownMachineLevels = new int[4];
+        /// <summary>La sesión recibe los clics y avisa de los cambios en la economía.</summary>
         GameSession session;
 
+        /// <summary>Se preparan los textos flotantes y se conectan los avisos de la sesión.</summary>
         void OnEnable()
         {
             session = GameSession.Instance;
@@ -36,16 +40,14 @@ namespace IdleClickerPeriodicTable.Presentation
             
             // Se conserva el punto de salida de cada texto y se oculta hasta que haya producción.
             for (int index = 0; index < 4; index++)
-            {
-                startingPositions[index] = ((RectTransform)floatingTexts[index].transform).anchoredPosition;
-                floatingGroups[index].alpha = 0;
-            }
+                productionAnimations[index] = new((RectTransform)floatingTexts[index].transform, floatingGroups[index]);
 
             session.Changed += Refresh;
             session.ProductionTick += ShowProduction;
             Refresh();
         }
 
+        /// <summary>Se dejan de recibir los avisos de la partida al salir de Economía.</summary>
         void OnDisable()
         {
             if (session == null) 
@@ -99,9 +101,7 @@ namespace IdleClickerPeriodicTable.Presentation
 
                 // La animación vuelve a su punto de salida cada vez que llega producción.
                 floatingTexts[index].SetArguments(income);
-                remainingTimes[index] = 0.9f;
-                floatingGroups[index].alpha = 1;
-                ((RectTransform)floatingTexts[index].transform).anchoredPosition = startingPositions[index];
+                productionAnimations[index].Show();
             }
         }
 
@@ -109,15 +109,7 @@ namespace IdleClickerPeriodicTable.Presentation
         void Update()
         {
             for (int index = 0; index < 4; index++)
-            {
-                if (remainingTimes[index] <= 0) 
-                    continue;
-
-                remainingTimes[index] = Mathf.Max(0, remainingTimes[index] - Time.deltaTime);
-                float progress = 1 - remainingTimes[index] / 0.9f;
-                floatingGroups[index].alpha = 1 - progress;
-                ((RectTransform)floatingTexts[index].transform).anchoredPosition = startingPositions[index] + Vector2.up * (progress * 35);
-            }
+                productionAnimations[index].Advance(Time.deltaTime);
         }
     }
 }

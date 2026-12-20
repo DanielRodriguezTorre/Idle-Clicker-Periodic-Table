@@ -16,6 +16,7 @@ namespace IdleClickerPeriodicTable.Core
 
         /// <summary>Los ajustes anteriores, así solo se repiten las cuentas cuando hay algún cambio.</summary>
         long cachedHireBase, cachedUpkeepBase;
+        /// <summary>Si cambia alguno de estos porcentajes, se recalculan los costes de contratación y mantenimiento.</summary>
         int cachedHirePercent, cachedUpkeepPercent;
 
         /// <summary>Las cuentas de contratación y mantenimiento se reutilizan hasta que cambien las cantidades o los ajustes.</summary>

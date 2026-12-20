@@ -1133,6 +1133,7 @@ GameObject:
   - component: {fileID: 287886578}
   - component: {fileID: 287886577}
   - component: {fileID: 287886576}
+  - component: {fileID: 9876000038}
   - component: {fileID: 287886575}
   - component: {fileID: 287886574}
   m_Layer: 0
@@ -1178,6 +1179,19 @@ MonoBehaviour:
   researchers: 1
   toggle: {fileID: 287886575}
   label: {fileID: 513264413}
+--- !u!114 &9876000038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 287886572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 287886575}
 --- !u!114 &287886575
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3616,6 +3630,7 @@ GameObject:
   - component: {fileID: 955014445}
   - component: {fileID: 955014442}
   - component: {fileID: 955014444}
+  - component: {fileID: 9876000039}
   - component: {fileID: 955014441}
   - component: {fileID: 955014443}
   m_Layer: 0
@@ -3648,6 +3663,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 646, y: 208}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &9876000039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955014439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 955014441}
 --- !u!114 &955014441
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4194,6 +4222,7 @@ GameObject:
   - component: {fileID: 1062934206}
   - component: {fileID: 1062934203}
   - component: {fileID: 1062934205}
+  - component: {fileID: 9876000040}
   - component: {fileID: 1062934202}
   - component: {fileID: 1062934204}
   m_Layer: 0
@@ -4226,6 +4255,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 646, y: 208}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &9876000040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1062934200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 1062934202}
 --- !u!114 &1062934202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4934,6 +4976,7 @@ GameObject:
   - component: {fileID: 1481612158}
   - component: {fileID: 1481612155}
   - component: {fileID: 1481612157}
+  - component: {fileID: 9876000041}
   - component: {fileID: 1481612154}
   - component: {fileID: 1481612156}
   m_Layer: 0
@@ -4966,6 +5009,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 646, y: 208}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &9876000041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481612152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 1481612154}
 --- !u!114 &1481612154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7479,6 +7535,7 @@ GameObject:
   - component: {fileID: 1970370811}
   - component: {fileID: 1970370808}
   - component: {fileID: 1970370810}
+  - component: {fileID: 9876000042}
   - component: {fileID: 1970370807}
   - component: {fileID: 1970370809}
   m_Layer: 0
@@ -7511,6 +7568,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 646, y: 208}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &9876000042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1970370805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89affbfe67e6472492d83038646d0dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdleClicker.Game::IdleClickerPeriodicTable.Presentation.ControlFeedback
+  control: {fileID: 1970370807}
 --- !u!114 &1970370807
 MonoBehaviour:
   m_ObjectHideFlags: 0
