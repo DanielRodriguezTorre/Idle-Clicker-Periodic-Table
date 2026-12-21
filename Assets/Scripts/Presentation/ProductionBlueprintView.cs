@@ -684,9 +684,7 @@ namespace IdleClickerPeriodicTable.Presentation
                 string material = model.Kind == BlueprintModelKind.Source ? model.Output : model.Inputs[0];
                 text.Append(GamePreferences.Translate("blueprint.unlimited", MaterialName(material)));
 
-                if (model.Kind == BlueprintModelKind.Source)
-                    AppendCompatibleDestinations(material);
-
+                AppendCompatibleModules(material, isOutput: model.Kind == BlueprintModelKind.Source);
                 text.AppendLine();
 
                 if (!hovered.IsFixed)
@@ -699,13 +697,13 @@ namespace IdleClickerPeriodicTable.Presentation
                 text.AppendLine(GamePreferences.Translate("blueprint.activity." + hovered.Activity));
 
                 for (int i = 0; i < model.Inputs.Count; i++)
-                    AddBuffer("blueprint.input", model.Inputs[i], hovered.InputBuffer(i));
+                    AddBuffer("blueprint.input", model.Inputs[i], hovered.InputBuffer(i), isOutput: false);
 
                 if (model.Output != null)
-                    AddBuffer("blueprint.output", model.Output, hovered.OutputBuffer, showDestinations: true);
+                    AddBuffer("blueprint.output", model.Output, hovered.OutputBuffer, isOutput: true);
 
                 if (model.Waste != null)
-                    AddBuffer("blueprint.waste", model.Waste, hovered.WasteBuffer, showDestinations: true);
+                    AddBuffer("blueprint.waste", model.Waste, hovered.WasteBuffer, isOutput: true);
 
                 if (storage)
                     text.AppendLine(GamePreferences.Translate("blueprint.stored", hovered.Stored));
@@ -717,28 +715,37 @@ namespace IdleClickerPeriodicTable.Presentation
             tooltipPanel.gameObject.SetActive(true);
         }
 
-        /// <summary>Se muestra la ocupación del búfer y, en las salidas, los destinos compatibles.</summary>
-        void AddBuffer(string key, string material, int count, bool showDestinations = false)
+        /// <summary>Cada línea indica el material, la ocupación y los códigos del otro extremo de la conexión.</summary>
+        /// <param name="key">Clave de traducción para entrada, producto o residuo.</param>
+        /// <param name="material">Material que admite o entrega el puerto.</param>
+        /// <param name="count">Unidades almacenadas en el búfer.</param>
+        /// <param name="isOutput">Las salidas muestran destinos y las entradas muestran orígenes.</param>
+        void AddBuffer(string key, string material, int count, bool isOutput)
         {
             text.Append(GamePreferences.Translate(key, MaterialName(material), count, hovered.BufferCapacity));
-
-            if (showDestinations)
-                AppendCompatibleDestinations(material);
-
+            AppendCompatibleModules(material, isOutput);
             text.AppendLine();
         }
 
-        /// <summary>Consulta el catálogo completo para incluir destinos que todavía no estén colocados o conectados.</summary>
-        void AppendCompatibleDestinations(string material)
+        /// <summary>Incluye los modelos compatibles del mismo plano, aunque aún no se hayan colocado o conectado.</summary>
+        /// <param name="material">Material del puerto de la ficha.</param>
+        /// <param name="isOutput">Busca receptores para las salidas y productores de material o residuo para las entradas.</param>
+        void AppendCompatibleModules(string material, bool isOutput)
         {
             bool first = true;
+            var models = BlueprintCatalog.ForElement(hovered.Model.Element);
 
-            foreach (BlueprintModel receiver in BlueprintCatalog.ForElement(hovered.Model.Element))
+            for (int i = 0; i < models.Count; i++)
             {
-                if (!receiver.AcceptsMaterial(material))
+                BlueprintModel model = models[i];
+                bool compatible = isOutput
+                    ? model.AcceptsMaterial(material)
+                    : model.Output == material || model.Waste == material;
+
+                if (!compatible)
                     continue;
 
-                text.Append(first ? " (" : ", ").Append(BlueprintModuleView.Identifier(receiver));
+                text.Append(first ? " (" : ", ").Append(BlueprintModuleView.Identifier(model));
                 first = false;
             }
 
